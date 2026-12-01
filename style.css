@@ -301,6 +301,8 @@ body > main:not([class]) h1 { font-size: 2rem; margin-bottom: .6em; }
 .family-card { grid-template-columns: 56px minmax(0, 1fr); align-items: center; text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
 .family-card::before { display: none; }
 .family-card img { width: 56px; height: 56px; display: block; }
+.family-more { margin: 18px 0 0; font-weight: 650; }
+.family-more a { color: var(--link); }
 .family-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
 
 /* ---------- Footer ---------- */

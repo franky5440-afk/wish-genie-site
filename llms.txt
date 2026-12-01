@@ -47,6 +47,7 @@
 - [Support and FAQ](https://wishgenieapp.com/support/): saving to your own folder (iCloud Drive and Dropbox yes, Google Drive and OneDrive no, and why), workout routes (GPX), only the last 30 days shared (iOS 27) and "not shared", heart rate showing "—" after moving to a new iPhone or Apple Watch (check Watch pairing, Watch app › Passcode › Unlock with iPhone on, Health in iCloud, Wi-Fi), iPhone Duo, default formats, error messages (including iCloud Drive write failures and the latest copy), Ask AI messages, AI training and privacy, Ask AI sources (since 2.4), cycle tracking and AI, permissions for sensitive types, ECG export and waveform, Activity rings and stand hours limits, letting your own AI tools read exports on a schedule, background timing, local network servers, workouts, using the AI summary with AI assistant apps
 - [Privacy Policy](https://wishgenieapp.com/privacy/)
 - [What's New](https://wishgenieapp.com/changelog/): what changed in each version, newest first
+- [How the Genie apps work together](https://wishgenieapp.com/family/): using Bite Genie (nutrition labels → Health) with Wish Genie (Health → exports and AI summaries); which nutrition carries over
 
 ## 中文
 
@@ -54,6 +55,7 @@
 - [支援與常見問題](https://wishgenieapp.com/zh/support/)
 - [隱私權政策](https://wishgenieapp.com/zh/privacy/)
 - [更新紀錄](https://wishgenieapp.com/zh/changelog/)
+- [Genie 家族怎麼連動](https://wishgenieapp.com/zh/family/)
 
 ## Bite Genie: Nutrition Scan（營養精靈：營養掃描）— sister app
 
