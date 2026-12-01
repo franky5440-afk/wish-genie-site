@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Genie Apps Work Together · Wish Genie</title>
+<meta name="description" content="How Bite Genie: Nutrition Scan and Wish Genie: Health Export work together: Bite Genie writes nutrition to the Health app, and Wish Genie reads it from there and sends it to your cloud or REST API, or turns it into an AI summary.">
+<meta name="theme-color" content="#F7EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17100C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://wishgenieapp.com/family/">
+<link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/family/">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js"></script>
+</head>
+<body>
+<header class="nav">
+<a class="skip" href="#content">Skip to content</a>
+<div class="nav-pill">
+<a class="nav-brand" href="../"><img src="../assets/icon.svg" width="32" height="32" alt=""><span>Wish Genie</span></a>
+<nav class="nav-links" aria-label="Main"><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../changelog/">What's New</a><a href="../privacy/">Privacy</a></nav>
+<a class="nav-lang" href="../zh/family/" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+<a class="nav-cta" href="https://apps.apple.com/app/id6830697434">Get the app</a>
+</div>
+</header>
+<main id="content" class="doc">
+<div class="doc-hero">
+<picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/bg/clouds-tall.webp"><img src="../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
+<div class="wrap">
+<h1>How the Genie apps work together</h1>
+<p class="meta">Bite Genie: Nutrition Scan 1.0 and Wish Genie: Health Export 2.5 · Updated December 1, 2026</p>
+</div>
+</div>
+<div class="wrap doc-grid">
+<nav class="toc" aria-label="On this page"><details open><summary>On this page</summary>
+<ul>
+<li><a href="#path">1. The path your data takes</a></li>
+<li><a href="#nutrition">2. Which nutrition carries over</a></li>
+<li><a href="#set-up">3. Set it up, step by step</a></li>
+<li><a href="#ways">4. Ways to use it</a></li>
+<li><a href="#good-to-know">5. Good to know</a></li>
+<li><a href="#faq">6. Questions</a></li>
+<li><a href="#get-the-apps">7. Get the apps</a></li>
+</ul>
+</details></nav>
+<article class="prose">
+<p>Bite Genie writes the nutrition numbers from a package label into the Health app. Wish Genie reads them from the Health app and sends them where you choose: your cloud, your own REST API, an AI summary for an AI assistant app, or a question to an AI model inside the app. The two apps never send anything to each other; the Health app sits in the middle. Neither has a server of its own.</p>
+
+<h2 id="path">1. The path your data takes</h2>
+<ol class="flow">
+<li><img src="../assets/bite-genie/icon.svg" width="44" height="44" alt=""><div><b>Bite Genie: Nutrition Scan</b><span>You photograph a nutrition label, check the numbers and choose how many servings you ate. It writes them to the Health app.</span></div></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 32s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="currentColor"/></svg><div><b>The Health app</b><span>The nutrition is stored here, on your iPhone, together with everything else Health knows.</span></div></li>
+<li><img src="../assets/icon.svg" width="44" height="44" alt=""><div><b>Wish Genie: Health Export</b><span>Reads it from Health and follows the tasks you set up, on a schedule or when you ask.</span></div></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 10l3.4 8.6L34 22l-8.6 3.4L22 34l-3.4-8.6L10 22l8.6-3.4z" fill="currentColor"/></svg><div><b>Where you send it</b><span>iCloud Drive, Dropbox, Google Drive, OneDrive or your own REST API. Or an AI summary file for an AI assistant app to read, or "Ask AI" inside Wish Genie.</span></div></li>
+</ol>
+<p>Each app works on its own. You can use Bite Genie without Wish Genie (your entries stay in the Health app), and Wish Genie without Bite Genie (it exports whatever the Health app has).</p>
+
+<h2 id="nutrition">2. Which nutrition carries over</h2>
+<p>Bite Genie writes nine kinds of nutrition to the Health app. Wish Genie reads seven of them:</p>
+<ul>
+<li><strong>Carries over:</strong> Calories (Dietary Energy), Protein, Total Fat, Total Carbohydrate (Carbohydrates), Total Sugars (Dietary Sugar), Dietary Fiber (Fiber) and Sodium. Wish Genie uses the names you see in its own data list, shown here in brackets.</li>
+<li><strong>Doesn't carry over:</strong> Saturated Fat and Cholesterol. Bite Genie writes them to Health, but Wish Genie doesn't read them yet, so they aren't in any file it makes.</li>
+<li><strong>Not written by Bite Genie at all:</strong> Trans Fat, because the Health app has no trans fat type.</li>
+</ul>
+<p>Wish Genie also reads Caffeine and Water from Health. Bite Genie doesn't write those, so you only get them if another app records them.</p>
+<p>Where nutrition shows up in Wish Genie:</p>
+<ul>
+<li><strong>Every reading (JSON or CSV):</strong> yes. Each nutrition value is one row with its start and end time, value, unit, source and ID.</li>
+<li><strong>Hourly or daily values:</strong> yes, as totals for each hour or day.</li>
+<li><strong>AI summary and Ask AI:</strong> yes, the nutrition you choose is part of the summary.</li>
+<li><strong>Home screen tiles and widgets:</strong> no. Nutrition can't be shown there.</li>
+</ul>
+<p>The export has the numbers only. The product name you typed in Bite Genie, and how many servings you chose, aren't separate fields in Wish Genie's files; you get the total of each nutrient that Bite Genie wrote.</p>
+
+<h3 id="source">Does the file show which app wrote it?</h3>
+<p>Only in files with every reading. Each row has a "source" field: the name of the device that recorded it, or, when there's no device, the name of the app that wrote it. Wish Genie doesn't filter by app, so <strong>a file contains all the nutrition in the Health app, including entries that other apps wrote</strong>, not only Bite Genie's. If you also log meals in another app that writes to Health, those rows are in the file too. Hourly or daily values and AI summaries have no source at all: they add up everything in Health, whichever app wrote it.</p>
+
+<h2 id="set-up">3. Set it up, step by step</h2>
+<h3>Step 1: Bite Genie writes to Health</h3>
+<p>The first time you open Bite Genie, it asks to write to the Health app: turn on the items in the system window. Bite Genie only asks to write. Then scan a label, check the numbers, choose the servings and tap "Write to Health". Writing needs the 7-day free trial or the one-time purchase; see the <a href="../bite-genie/guide/">Bite Genie guide</a> for the details.</p>
+<div class="phone" style="margin: 1.8em auto"><img src="../assets/bite-genie/en-result.webp" width="600" height="1304" alt="Bite Genie's screen for checking the numbers read from a nutrition label before they are written to Health" loading="lazy" decoding="async"></div>
+
+<h3>Step 2: Let Wish Genie read nutrition</h3>
+<p>Wish Genie shows each kind of Health data in a list the first time you tap "Allow Health access", and nutrition is in that list. Turn on the nutrition items you want. If you already use Wish Genie and skipped them, tap "More Health data can be read" on the home screen if you see it, or open the iPhone Settings app › Privacy &amp; Security › Health › Wish Genie and turn them on there. Wish Genie only reads Health; it never writes to it.</p>
+
+<h3>Step 3: Add a destination</h3>
+<p>In Wish Genie, open "Manage destinations" and add where the files should go: iCloud Drive, Dropbox, Google Drive, OneDrive or your own REST API. For iCloud Drive and Dropbox you can also pick a folder you already have. See the <a href="../guide/#destinations">Wish Genie guide</a>.</p>
+
+<h3>Step 4: Give Genie a task that includes nutrition</h3>
+<p>Tap "Give Genie a task". When it asks which data, "Everyday basics" is only heart rate, steps and sleep, so choose "Pick my own" and turn on the nutrition items, or choose "All data", which includes nutrition. Then choose where to send it and how often. Tasks need Premium.</p>
+<div class="phone" style="margin: 1.8em auto"><img src="../assets/app/en-wish.webp" width="600" height="1304" alt="Wish Genie's task screen: a sentence you can change, and a list of data kinds to turn on" loading="lazy" decoding="async"></div>
+
+<h2 id="ways">4. Ways to use it</h2>
+<ul>
+<li><strong>A daily summary for your AI assistant app (the usual choice).</strong> Choose "A summary for AI" with "Pick my own" and tick the nutrition items you want, every day, to a cloud destination. Turn on "Also save a latest copy" so the file always has the same name, and your AI tool can read it on a schedule. The summary covers the last 7, 30 or 90 complete days (today isn't included) and compares them with the days before. See <a href="../guide/#ai-schedule">Let an AI read your exports on a schedule</a>.</li>
+<li><strong>Ask AI inside Wish Genie.</strong> Ask a question about the same kind of summary, using your own OpenRouter account. Choose the nutrition items when you start a conversation. Needs Basic or Premium. See <a href="../guide/#ask-ai">Ask AI</a>.</li>
+<li><strong>Every reading to your own server or cloud.</strong> Choose "Send to my server" or "Back up raw data", or pick "every reading" in the full editor. Each nutrition value arrives as one row, with its ID, so your program can skip duplicates.</li>
+<li><strong>Hourly or daily totals</strong> as JSON or CSV, for a spreadsheet or script.</li>
+<li><strong>A file once, by hand.</strong> Use manual export (Basic or Premium) and share the file.</li>
+</ul>
+
+<h2 id="good-to-know">5. Good to know</h2>
+<ul>
+<li><strong>Today's meals reach an AI summary the next day.</strong> An AI summary covers complete days, so a meal you log today is in tomorrow's summary. Every-reading tasks send what's new since their last successful run.</li>
+<li><strong>The iPhone has to be unlocked.</strong> Health data can't be read while it's locked, and automatic exports run when iOS gives the app time, so a run can come later than the schedule. See <a href="../guide/#when-automatic-exports-run">When automatic exports run</a>.</li>
+<li><strong>Bite Genie is on the Taiwan App Store only</strong> for now, and needs iOS 26 or later. Version 1.0 reads Taiwan-format nutrition labels. Wish Genie needs iOS 18 or later.</li>
+<li><strong>Deleting a Bite Genie entry</strong> deletes it from the Health app. Files that Wish Genie already sent keep the old numbers, and Wish Genie doesn't delete files in your cloud.</li>
+<li><strong>Wish Genie doesn't judge the numbers.</strong> It passes on what's in Health. An AI summary is not a medical record, and a Markdown summary starts with a note asking the AI not to diagnose.</li>
+<li><strong>Privacy.</strong> Neither app has a server or an account. Bite Genie doesn't connect to the internet and writes only to the Health app. Wish Genie sends your data only where you set it up. It reaches an AI service only through Ask AI, or when your own AI tool reads a file from your cloud, and then that company receives it. See the <a href="../privacy/">Privacy Policy</a>.</li>
+</ul>
+
+<h2 id="faq">6. Questions</h2>
+<h3>I logged a meal in Bite Genie but it isn't in my file</h3>
+<p>Check these in order. (1) An AI summary and daily values leave out a day until it has ended; look again tomorrow. (2) Open the iPhone Settings app › Privacy &amp; Security › Health › Wish Genie and make sure nutrition is turned on. (3) Open the task and check that nutrition is among its data; "Everyday basics" doesn't include it. (4) If the iPhone stayed locked, open Wish Genie so it catches up.</p>
+
+<h3>Why are Saturated Fat and Cholesterol missing?</h3>
+<p>Bite Genie writes them to the Health app, so you can see them there. Wish Genie doesn't read them yet, so they aren't in its files, summaries or Ask AI.</p>
+
+<h3>Can I tell Bite Genie's entries from other apps' entries?</h3>
+<p>In a file with every reading, the "source" field names the app that wrote a row when no device is recorded. In hourly or daily values and in AI summaries you can't, because they add up all the nutrition in Health.</p>
+
+<h3>Do I need both apps?</h3>
+<p>No. Wish Genie exports whatever is in the Health app, from any app or device. Bite Genie is one way to put nutrition there. They don't talk to each other directly.</p>
+
+<h3>Can I see nutrition on the Wish Genie home screen or widget?</h3>
+<p>No. Home screen tiles and widgets can't show nutrition. Use a task, a manual export or Ask AI.</p>
+
+<h2 id="get-the-apps">7. Get the apps</h2>
+<ul>
+<li><strong>Wish Genie: Health Export:</strong> <a href="https://apps.apple.com/app/id6830697434">App Store</a> · <a href="../guide/">Guide</a> · <a href="../support/">Support</a></li>
+<li><strong>Bite Genie: Nutrition Scan</strong> (Taiwan App Store): <a href="https://apps.apple.com/tw/app/id6840370299">App Store</a> · <a href="../bite-genie/guide/">Guide</a> · <a href="../bite-genie/support/">Support</a></li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="foot">
+<img class="foot-bg" src="../assets/bg/dunes-wide.webp" width="2048" height="1152" alt="" loading="lazy" decoding="async">
+<div class="foot-bar">
+<span>© 2026 Tzu-Yang Lin</span>
+<nav aria-label="Footer"><a href="../guide/">Guide</a><a href="../support/">Support</a><a href="../changelog/">What's New</a><a href="../privacy/">Privacy Policy</a><a href="../zh/family/" lang="zh-Hant" hreflang="zh-Hant">中文</a></nav>
+<a class="btn btn-clay" href="https://apps.apple.com/app/id6830697434"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download on the App Store</a>
+</div>
+</footer>
+</body>
+</html>

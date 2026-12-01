@@ -409,3 +409,13 @@ p.meta { color: var(--soft); }
   .nav, .toc, .foot-bg, .progress, .doc-hero-bg { display: none; }
   .doc-grid { display: block; }
 }
+
+/* ---------- Family page: the data path as a short stack ---------- */
+.prose ol.flow { list-style: none; margin: 1.6em 0 1.8em; padding: 0; }
+.prose ol.flow li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 16px 18px; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; }
+.prose ol.flow li + li { margin-top: 32px; }
+.prose ol.flow li + li::before { content: "\2193"; content: "\2193" / ""; position: absolute; left: 50%; top: -29px; transform: translateX(-50%); font-size: 1.35rem; line-height: 1; font-weight: 800; color: var(--clay); }
+.prose ol.flow img, .prose ol.flow svg { width: 44px; height: 44px; flex: none; border-radius: 11px; }
+.prose ol.flow svg { color: var(--clay); }
+.prose ol.flow b { display: block; font-weight: 700; }
+.prose ol.flow span { display: block; color: var(--soft); font-size: .95rem; line-height: 1.55; }
