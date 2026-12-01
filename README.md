@@ -21,3 +21,4 @@ home page, user guide, support and privacy policy, in English and Traditional Ch
 4. `llms.txt` 的對應段落（含「How the apps work together」）。
 
 功能還沒上架的改動放分支，上架後才推；推完約 10 分鐘（Pages 快取）再 curl 線上頁驗。
+改了 `style.css` 就把所有頁面 `style.css?v=` 後面的日期換成當天（例：`?v=20261201`）：不換的話，瀏覽器可能拿新網頁配舊樣式，畫面會壞（2026-12-01 語言按鈕的地球圖示撐滿整頁就是這樣）。
