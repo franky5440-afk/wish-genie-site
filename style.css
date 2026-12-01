@@ -107,28 +107,41 @@ body > main:not([class]) h1 { font-size: 2rem; margin-bottom: .6em; }
 .nav-brand img { width: 32px; height: 32px; display: block; }
 .nav-links { display: flex; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .nav-links::-webkit-scrollbar { display: none; }
-.nav-links a, .nav-lang { padding: 11px 13px; transition: background .25s; }
-.nav-links a:hover, .nav-lang:hover { background: rgba(174, 68, 25, .12); }
+.nav-links a { padding: 11px 13px; transition: background .25s; }
+.nav-links a:hover { background: rgba(174, 68, 25, .12); }
 .nav-pill .nav-links a[aria-current] { background: var(--ink); color: var(--sand); }
 .nav-pill .nav-cta { padding: 11px 18px; font-family: var(--round); font-weight: 700; transition: transform .3s var(--ease), box-shadow .35s var(--ease); }
 .nav-pill .nav-cta:hover { transform: translateY(-1px); }
 @media (max-width: 760px) {
   .nav-pill .nav-cta { display: none; }
   .nav-pill a { font-size: 14px; }
-  .nav-links a, .nav-lang { padding: 10px 9px; }
+  .nav-links a { padding: 10px 9px; }
 }
 /* When the links don't fit, they scroll inside the pill; the fade says there is more. */
 .nav-links.less, .nav-links.more { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent); }
 .nav-links.less { --l: 22px; }
 .nav-links.more { --r: 26px; }
 @media (max-width: 560px) {
-  .nav-links a, .nav-lang { padding: 10px 7px; }
+  .nav-links a { padding: 10px 7px; }
   .nav-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nav-pill .nav-brand { padding-right: 3px; }
 }
-/* Phones: Privacy lives in the footer only (Frank 2026-11-26); still shown on the privacy page itself. */
-@media (max-width: 430px) {
-  .nav-links a[href$="privacy/"]:not([aria-current="page"]) { display: none; }
+/* Language switch: a small button in the corner, outside the pill (Frank 2026-12-01). Privacy lives in the footer. */
+.lang-corner {
+  position: fixed; z-index: 50; top: 22px; right: 18px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 12px; border-radius: 999px;
+  color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 650; line-height: 1;
+  background: var(--glass); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 10px 34px -18px rgba(60, 28, 10, .5);
+  transition: background .25s;
+}
+.lang-corner svg { width: 14px; height: 14px; flex: none; }
+.lang-corner:hover { background: var(--glass-strong); }
+/* Narrow screens: the pill spans the width, so the button sits under it and scrolls away with the page. */
+@media (max-width: 900px) {
+  .lang-corner { position: absolute; top: 70px; right: 14px; padding: 7px 10px; font-size: 12.5px; }
 }
 
 /* ---------- Buttons ---------- */
@@ -404,11 +417,11 @@ p.meta { color: var(--soft); }
   .sky-bg::after, .doc-hero-bg::after { background: none; }
   .sparks i { background: #FFD58F; }
   .btn-pearl { background: linear-gradient(180deg, #F1EBE4 0%, #DDD5CC 46%, #C9C0B6 54%, #ADA398 100%); border-color: #8E847A; }
-  .nav-links a:hover, .nav-lang:hover { background: rgba(255, 255, 255, .1); }
+  .nav-links a:hover { background: rgba(255, 255, 255, .1); }
 }
 
 @media print {
-  .nav, .toc, .foot-bg, .progress, .doc-hero-bg { display: none; }
+  .nav, .lang-corner, .toc, .foot-bg, .progress, .doc-hero-bg { display: none; }
   .doc-grid { display: block; }
 }
 
