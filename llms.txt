@@ -54,3 +54,13 @@
 - [支援與常見問題](https://wishgenieapp.com/zh/support/)
 - [隱私權政策](https://wishgenieapp.com/zh/privacy/)
 - [更新紀錄](https://wishgenieapp.com/zh/changelog/)
+
+## Bite Genie: Nutrition Scan（營養精靈：營養掃描）— sister app
+
+- App Store (Taiwan only for now): https://apps.apple.com/tw/app/id6840370299 — version 1.0 (released November 2026). iPhone only, iOS 26 or later.
+- What it does: photograph (or pick from Photos) the nutrition label on a package; the label is read on the iPhone (no internet, no account, photos are not uploaded or kept). The user checks the numbers and enters how many servings they ate (default 1, decimals allowed, "whole package" shortcut when the label states the servings per package), and the app writes per-serving values × servings to Apple Health › Nutrition as one food entry with the product name.
+- Written to Health (9 types): dietary energy, protein, total fat, saturated fat, cholesterol, carbohydrates, sugar, fiber, sodium. Trans fat is shown but not written (Health has no trans fat type). Wish Genie currently exports energy, protein, fat, carbohydrates, sugar, fiber and sodium from these.
+- Reads Taiwan-format labels (營養標示 with 每一份量 / 每份 / 每100公克 columns). Photos it can't read reliably (glare, curved packages, several labels in one photo, rows that don't line up) are rejected with "This photo can't be used" instead of showing partial results; cross-checks between columns block misread numbers that fall outside rounding. Missing cells can be filled from the package or marked "not on the package / don't log" (not logged ≠ logged as 0); only calories and serving size are required. Not supported in 1.0: supplement labels without calories, and labels with only calories and weight but no serving size.
+- Health permission: asks to write only; it reads back only the entries it wrote (today's list). It doesn't read other Health data.
+- Plans: scanning and seeing the numbers is free; writing to Health needs the 7-day free trial (starts when the user taps it) or a one-time purchase (NT$199). No subscription. Entries already written can always be viewed and deleted.
+- Docs: [Home](https://wishgenieapp.com/bite-genie/), [User guide](https://wishgenieapp.com/bite-genie/guide/), [Support and FAQ](https://wishgenieapp.com/bite-genie/support/), [Privacy Policy](https://wishgenieapp.com/bite-genie/privacy/); 中文：[首頁](https://wishgenieapp.com/zh/bite-genie/)、[使用說明](https://wishgenieapp.com/zh/bite-genie/guide/)、[支援與常見問題](https://wishgenieapp.com/zh/bite-genie/support/)、[隱私權政策](https://wishgenieapp.com/zh/bite-genie/privacy/)

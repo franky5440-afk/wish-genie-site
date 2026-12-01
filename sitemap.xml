@@ -40,4 +40,36 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/changelog/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/changelog/"/>
   </url>
+  <url><loc>https://wishgenieapp.com/bite-genie/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/zh/bite-genie/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/bite-genie/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/guide/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/zh/bite-genie/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/guide/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/bite-genie/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/support/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/zh/bite-genie/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/support/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/bite-genie/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/privacy/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/zh/bite-genie/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/bite-genie/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/bite-genie/privacy/"/>
+  </url>
 </urlset>
