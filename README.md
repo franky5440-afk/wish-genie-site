@@ -2,3 +2,22 @@
 
 Static pages for the iPhone app **Wish Genie: Health Export** (許願精靈：健康匯出), served with GitHub Pages:
 home page, user guide, support and privacy policy, in English and Traditional Chinese. Plain HTML and CSS, plus one small self-hosted script (`site.js`) for animations and the contents list; every page reads the same without it. No third-party requests, no analytics, no cookies.
+
+## Genie 家族檢查清單（維護用；2026-12-01 起）
+
+這個網站同時放 Wish Genie 與連動 App（`/<slug>/`、`/zh/<slug>/`）。下面兩種時機**每次都要逐項過**，改完一律連 `llms.txt` 一起改（讓使用者問 AI 時查得到）。
+
+**A. 新的連動 App 上架時**
+1. 首頁（`index.html`、`zh/index.html`）最上面的公告條 `.news-pill`：換成新 App（連到 `/<slug>/`）。上一支 App 的公告條拿掉，改由家族區塊介紹。
+2. 首頁的家族區塊 `.family`：加一張新 App 的卡片。
+3. 連動說明頁 `family/`、`zh/family/`：加上新 App 怎麼跟 Wish Genie 連動（資料怎麼流、哪些種類帶得過去、哪些不行）。
+4. 新 App 自己的頁面：「即將推出」換成 App Store 下載按鈕。
+5. `llms.txt`：加新 App 的段落，更新「How the apps work together」段。`sitemap.xml`：加新 App 的所有頁面。
+
+**B. 任何一支家族 App（含 Wish Genie）發新版時**
+1. 該 App 自己的使用說明、FAQ、更新紀錄（Wish Genie 的規則見它的 `CLAUDE.md`「官網跟著版本走」）。
+2. **連動說明頁 `family/`、`zh/family/` 還對不對**：例如 Wish Genie 開始讀新的營養種類、連動 App 多寫了新種類、權限或收費變了。
+3. 首頁家族卡片與公告條的文字還對不對。
+4. `llms.txt` 的對應段落（含「How the apps work together」）。
+
+功能還沒上架的改動放分支，上架後才推；推完約 10 分鐘（Pages 快取）再 curl 線上頁驗。
