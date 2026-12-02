@@ -43,7 +43,7 @@
 <li><a href="#ai-schedule">8. Let an AI read your exports on a schedule</a></li>
 <li><a href="#manual-export">9. Manual export</a></li>
 <li><a href="#shortcuts-and-siri">10. Shortcuts and Siri</a></li>
-<li><a href="#home-screen-and-widgets">11. Home screen and widgets</a></li>
+<li><a href="#home-screen-and-widgets">11. Home screen, charts and widgets</a></li>
 <li><a href="#plans">12. Plans</a></li>
 <li><a href="#privacy">13. Privacy</a></li>
 </ul>
@@ -199,8 +199,10 @@ This note only asks for an analysis of the data in this file.</pre>
 <p>In the Shortcuts app, Wish Genie adds three actions: "Export Health Data" (returns a JSON or CSV file of raw readings for today, yesterday, or the last 7 or 30 days, for any of the kinds of data above except Workout Routes; an ECG export has no voltage waveform, and Hypertension Notifications on an iOS older than 26.2 says "Exporting this data requires iOS 26.2 or later."), "Export Workout Routes" (since 2.0: returns one GPX file per workout with a route, for today, yesterday, or the last 7 or 30 days) and "Run Task" (sends a task's new data now). You can also ask Siri. "Export Health Data" and "Export Workout Routes" need Basic or Premium; "Run Task" runs a task, so like other tasks it needs Premium.</p>
 <p>Tip: to send at a set time, create a personal automation in the Shortcuts app (Time of Day) that runs "Run Task" (needs Premium). It still can't read Health data while your iPhone is locked.</p>
 
-<h2 id="home-screen-and-widgets">11. Home screen and widgets</h2>
+<h2 id="home-screen-and-widgets">11. Home screen, charts and widgets</h2>
 <p>The home screen shows three tiles, one large and two small (heart rate, steps and sleep to start). Tap a tile to see its chart. To change the tiles, tap "Customize" on the home screen or open Settings › Tiles, tap a tile and pick what it shows. Blood pressure, height, nutrition, workouts, Stand Hours, Activity Rings, Mental Wellbeing, Cycle Tracking, Health Notifications, ECG and Workout Routes can't be shown on a tile. Your Home Screen widgets (small, medium and large) show the same three; the large widget also shows today's trend for the first tile. Readings you take only now and then, such as weight or VO₂ Max, show the most recent value from the last 30 days with its date. Widget values are hidden while your iPhone is locked. When you have a task that's turned on, the widget also shows a "Catch up" button: it opens Wish Genie, sends the tasks that are due and shows the result.</p>
+
+<p id="charts"><strong>All metrics and charts (since 2.7):</strong> on the home screen, tap "All metrics ›" next to "Customize" to see every kind of Health data Wish Genie can chart (63 kinds), grouped the same way as when you pick data for a task, with a search field at the top. Each row shows the latest value and a small chart of the last 7 days (30 days for readings you take now and then, such as weight). Tap a row, or a tile on the home screen, to open its chart for Today (hour by hour), 7, 30 or 90 days; readings you take now and then have no Today view and start at 30 days, with one dot per day. Above the chart are the numbers that fit that kind, such as the daily average, total and highest day for steps, the lowest and highest reading for heart rate, or the average time in each sleep stage, plus the change from the previous period of the same length. Today's bar is lighter and marked "So far"; averages count only full days, the same as AI summaries. Days that Apple Health didn't share with Wish Genie are striped, not drawn as zero (see <a href="#limited-history">section 1</a>). Tap the star to keep a kind in Favorites at the top of the list. "Export this metric" opens Manual export with that kind and period filled in (manual export needs Basic). Kinds that Wish Genie asks about only when you pick them (such as Cycle Tracking, Mental Wellbeing, Health Notifications, ECG and Workout Routes), workouts and Activity Rings don't have charts. Charts are free and are drawn on your iPhone; nothing is sent anywhere.</p>
 
 <h2 id="plans">12. Plans</h2>
 <ul>
