@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>使用說明 · 許願精靈：健康匯出</title>
-<meta name="description" content="許願精靈（Wish Genie）使用說明：把 Apple「健康」資料用 JSON 或 CSV 送到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive 或你自己的 REST API，也能做成每小時／每天彙總和給 AI 助理 App 讀的摘要，還能另存一份固定檔名的最新版，讓你自己的 AI 工具定時讀取。">
+<meta name="description" content="許願精靈（Wish Genie）使用說明：把 Apple「健康」資料用 JSON 或 CSV 送到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、你自己的 REST API 或 Email（Outlook），也能做成每小時／每天彙總和給 AI 助理 App 讀的摘要，還能另存一份固定檔名的最新版，讓你自己的 AI 工具定時讀取。">
 <meta name="theme-color" content="#F7EFE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17100C" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../../assets/bg/clouds-tall.webp"><img src="../../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>使用說明</h1>
-<p class="meta">許願精靈 Wish Genie：健康匯出 2.5 · iPhone（iOS 18 以上）· 2026 年 11 月 30 日更新</p>
+<p class="meta">許願精靈 Wish Genie：健康匯出 2.6 · iPhone（iOS 18 以上）· 2026 年 12 月 2 日更新</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -49,7 +49,7 @@
 </ul>
 </details></nav>
 <article class="prose">
-<p>許願精靈從「健康」App 讀取資料（80 多種，還有體能訓練），送到你指定的地方：iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive（個人版）、你自己的 REST API，或是你自己分享出去的檔案。也能把資料做成每小時或每天的彙總，或是 AI 助理 App 好讀的摘要；也可以在 App 裡用你自己的 OpenRouter 帳號，針對這份摘要問 AI 模型。不用註冊帳號，我們也沒有架伺服器。<a href="https://apps.apple.com/tw/app/id6830697434">到 App Store 下載</a>。</p>
+<p>許願精靈從「健康」App 讀取資料（80 多種，還有體能訓練），送到你指定的地方：iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive（個人版）、你自己的 REST API、一個 email 地址（用你自己的 Outlook 帳號寄出），或是你自己分享出去的檔案。也能把資料做成每小時或每天的彙總，或是 AI 助理 App 好讀的摘要；也可以在 App 裡用你自己的 OpenRouter 帳號，針對這份摘要問 AI 模型。不用註冊帳號，我們也沒有架伺服器。<a href="https://apps.apple.com/tw/app/id6830697434">到 App Store 下載</a>。</p>
 
 <h2 id="allow-health-access">1. 允許讀取健康資料</h2>
 <p>第一次打開 App 時，點「允許讀取健康資料」，iOS 會逐項列出健康資料，讓你選擇精靈能讀取哪些。如果當時跳過了，可以在首頁或「設定 › 健康資料」再點「允許讀取健康資料」。如果任務因為讀不到健康資料而失敗，任務上會出現「檢查健康資料權限」，點下去也是同樣的步驟。</p>
@@ -66,8 +66,9 @@
 <li><strong>Dropbox：</strong>選「Wish Genie 資料夾」的話，點「連結帳號」登入，精靈把檔案存在「應用程式 › Wish Genie」，看不到你其他的檔案。選「自己選資料夾」的話，不用在精靈裡登入，但這支 iPhone 要裝 Dropbox App 並登入：精靈把檔案寫進 iPhone 上你的 Dropbox 資料夾，再由 Dropbox App 上傳。選資料夾時，在位置清單選 Dropbox，再選資料夾。</li>
 <li><strong>Google 雲端硬碟、OneDrive：</strong>點「連結帳號」登入。精靈會把檔案存在它自己的資料夾：OneDrive 是「應用程式 › Wish Genie」，Google 雲端硬碟是「Wish Genie」資料夾。它看不到你其他的檔案，也不能改存到別的資料夾（見<a href="../support/#own-folder">支援</a>）。OneDrive 只支援個人版 Microsoft 帳號，公司或學校帳號不行。</li>
 <li><strong>REST API：</strong>輸入網址、選「送出方式」，API 金鑰之類的放在「標頭」，並打開「機密」，值會存在 iPhone 的鑰匙圈。如果網址本身就含有 token，打開「網址含密碼」，整條網址會存在 iPhone 的鑰匙圈。http:// 只限你自己網路裡的位址（見<a href="../support/">支援</a>）。</li>
+<li id="email"><strong>Email（2.6 起）：</strong>點「連結帳號」，用你的 Outlook 帳號登入（個人 Microsoft 帳號，例如 Outlook.com、Hotmail）。在「寄到」填一個地址，例如你的 AI 助理的收件信箱，或點「寄給自己」帶入你自己的地址。存檔前精靈會先告訴你資料會寄給誰，按「我了解」才會存；之後改收件地址，也會再看一次。每次執行用你自己的地址寄一封信：AI 摘要等 Markdown 直接放在信件內文，JSON、CSV、GPX 當附件（運動路線一個運動一封）。一封信最多 3 MB，檔案超過的話這次任務會失敗、不會截掉一部分（請縮短資料範圍，或改用雲端目的地）。Email 沒有「另存一份最新版」。精靈只要求寄信的權限，讀不到你的信。Microsoft 可能會寄信通知你帳號連結了新的 App，這是正常的。如果收件的服務只收你核准過的寄件地址，請把你的 Outlook 地址加進去。Email 目的地要高級版。Gmail 目前還不能用。</li>
 </ul>
-<p>要中斷雲端帳號，打開那個目的地點「中斷連結」。也可以到那個服務的帳號設定裡移除 Wish Genie 的存取權。</p>
+<p>要中斷雲端或 Email 帳號，打開那個目的地點「中斷連結」。也可以到那個服務的帳號設定裡移除 Wish Genie 的存取權。Email 和 OneDrive 在 Microsoft 帳號裡是同一個權限，在那裡移除 Wish Genie 的話，OneDrive 也要重新連結。</p>
 
 <h2 id="give-genie-a-task">3. 交給精靈一件事</h2>
 <p>點「交給精靈一件事」。從 1.9 開始，精靈會一次問一件事：要做什麼（給 AI 看的摘要、備份原始資料、送到我的伺服器、我自己來）、要帶哪些資料（日常基本、活動、全部資料、自己挑）、送到哪裡（可以當場新增目的地）、多久送一次。每個回答都會先帶好合適的預設，最後一步讓你看整句任務。想改前面的回答就點「上一步」；想在一個畫面看全部設定，第一步底下點「直接看全部設定」。編輯已有的任務會打開完整的設定畫面。</p>
@@ -206,12 +207,12 @@ This note only asks for an analysis of the data in this file.</pre>
 <li><strong>免費：</strong>主畫面小工具、統計圖表。</li>
 <li><strong>7 天免費試用：</strong>在方案頁點「免費試用 7 天」。按了才開始，也不會自動轉成付費訂閱。</li>
 <li><strong>基本版</strong>（一次買斷）：手動匯出（包含每小時／每天彙總、AI 摘要和運動路線 GPX）、捷徑、問 AI（用你自己的 OpenRouter 帳號）。</li>
-<li><strong>高級版</strong>（終身買斷或年訂閱）：自動匯出（任何檔案內容，包含 AI 摘要和運動路線）到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive 或你的 REST API，加上基本版全部功能。</li>
+<li><strong>高級版</strong>（終身買斷或年訂閱）：自動匯出（任何檔案內容，包含 AI 摘要和運動路線）到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、你的 REST API 或 Email（Outlook），加上基本版全部功能。</li>
 </ul>
 <p>價格以方案畫面和 App Store 頁面顯示的為準（依你所在地區的幣別）。在別的裝置買過或重新安裝了？到「設定」點「恢復購買」。</p>
 
 <h2 id="privacy">13. 隱私</h2>
-<p>我們不收集任何資料，你的健康資料直接從 iPhone 送到你設定的目的地。雲端登入資訊、機密標頭和含密碼的網址都存在這台 iPhone 的鑰匙圈。只有在你使用「問 AI」時，資料才會送到 AI 服務：摘要和你的問題會從 iPhone 送到 OpenRouter，以及你選的模型背後的公司；打開「回答附上出處」時，AI 寫的搜尋字詞也會送到 Exa。AI 摘要檔只會送到你分享或設定的地方，經期追蹤、健康通知和心電圖也永遠不會放進 AI 摘要或送給「問 AI」。運動路線裡有位置：只有你勾選運動路線時，許願精靈才會從「健康」讀取它，不使用定位服務，也只送到你匯出的地方，永遠不會放進 AI 摘要或「問 AI」。詳細內容見<a href="../privacy/">隱私權政策</a>。</p>
+<p>我們不收集任何資料，你的健康資料直接從 iPhone 送到你設定的目的地（Email 是從你自己的 Outlook 帳號寄到你填的地址）。雲端登入資訊、機密標頭和含密碼的網址都存在這台 iPhone 的鑰匙圈。只有在你使用「問 AI」時，資料才會送到 AI 服務：摘要和你的問題會從 iPhone 送到 OpenRouter，以及你選的模型背後的公司；打開「回答附上出處」時，AI 寫的搜尋字詞也會送到 Exa。AI 摘要檔只會送到你分享或設定的地方，經期追蹤、健康通知和心電圖也永遠不會放進 AI 摘要或送給「問 AI」。運動路線裡有位置：只有你勾選運動路線時，許願精靈才會從「健康」讀取它，不使用定位服務，也只送到你匯出的地方，永遠不會放進 AI 摘要或「問 AI」。詳細內容見<a href="../privacy/">隱私權政策</a>。</p>
 </article>
 </div>
 </main>
