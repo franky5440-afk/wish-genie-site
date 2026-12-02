@@ -29,7 +29,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/bg/clouds-tall.webp"><img src="../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>How the Genie apps work together</h1>
-<p class="meta">Bite Genie: Nutrition Scan 1.0 and Wish Genie: Health Export 2.5 · Updated December 1, 2026</p>
+<p class="meta">Bite Genie: Nutrition Scan 1.1 and Wish Genie: Health Export 2.6 · Updated December 2, 2026</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -79,6 +79,7 @@
 <h2 id="set-up">3. Set it up, step by step</h2>
 <h3>Step 1: Bite Genie writes to Health</h3>
 <p>The first time you open Bite Genie, it asks to write to the Health app: turn on the items in the system window. Bite Genie only asks to write. Then scan a label, check the numbers, choose the servings and tap "Write to Health". Writing needs the 7-day free trial or the one-time purchase; see the <a href="../bite-genie/guide/">Bite Genie guide</a> for the details.</p>
+<p>Foods you type in with Manual Entry, or log again from My Foods (in the app or with Shortcuts), are written to the Health app the same way, so they carry over too.</p>
 <div class="phone" style="margin: 1.8em auto"><img src="../assets/bite-genie/en-result.webp" width="600" height="1304" alt="Bite Genie's screen for checking the numbers read from a nutrition label before they are written to Health" loading="lazy" decoding="async"></div>
 
 <h3>Step 2: Let Wish Genie read nutrition</h3>
@@ -104,7 +105,7 @@
 <ul>
 <li><strong>Today's meals reach an AI summary the next day.</strong> An AI summary covers complete days, so a meal you log today is in tomorrow's summary. Every-reading tasks send what's new since their last successful run.</li>
 <li><strong>The iPhone has to be unlocked.</strong> Health data can't be read while it's locked, and automatic exports run when iOS gives the app time, so a run can come later than the schedule. See <a href="../guide/#when-automatic-exports-run">When automatic exports run</a>.</li>
-<li><strong>Bite Genie is on the Taiwan App Store only</strong> for now, and needs iOS 26 or later. Version 1.0 reads Taiwan-format nutrition labels. Wish Genie needs iOS 18 or later.</li>
+<li><strong>Bite Genie is on the Taiwan App Store only</strong> for now, and needs iOS 26 or later. It reads Taiwan-format nutrition labels. Wish Genie needs iOS 18 or later.</li>
 <li><strong>Deleting a Bite Genie entry</strong> deletes it from the Health app. Files that Wish Genie already sent keep the old numbers, and Wish Genie doesn't delete files in your cloud.</li>
 <li><strong>Wish Genie doesn't judge the numbers.</strong> It passes on what's in Health. An AI summary is not a medical record, and a Markdown summary starts with a note asking the AI not to diagnose.</li>
 <li><strong>Privacy.</strong> Neither app has a server or an account. Bite Genie doesn't connect to the internet and writes only to the Health app. Wish Genie sends your data only where you set it up. It reaches an AI service only through Ask AI, or when your own AI tool reads a file from your cloud, and then that company receives it. See the <a href="../privacy/">Privacy Policy</a>.</li>
