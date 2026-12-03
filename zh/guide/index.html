@@ -147,7 +147,9 @@ It is not suited for diagnosis or treatment advice; anything concerning is for a
 <p id="summary-v3">從 2.8 開始，Markdown 的 AI 摘要另外多了：</p>
 <ul>
 <li>一行「Format: Wish Genie summary v3」，讓程式或 AI 知道讀的是哪一版格式。</li>
-<li>「Data」那行寫明：資料來自這支 iPhone 的「健康」，包含 Apple Watch 和其他會寫入「健康」的裝置；每天平均（例如心率）是當天所有讀數的平均。摘要裡有心率時，還會寫：Apple Watch 運動時量心率的次數多很多，所以有運動的日子，心率平均會偏向運動時的心率，最好跟最低、最高讀數和靜止心率一起看。</li>
+<li>「Period」那行寫明「N complete days; today is not included」（只算完整的日子、不含今天），免得今天還沒有的資料被當成缺漏。</li>
+<li>「Data」那行寫明：資料來自這支 iPhone 的「健康」，包含 Apple Watch 和其他會寫入「健康」的裝置；每天平均（例如心率）是當天所有讀數的平均。</li>
+<li>摘要裡有心率時，多一行「Heart rate note」：Apple Watch 運動時量心率的次數多很多，所以有運動的日子，心率平均偏高通常是運動造成的，不是平常的心率變了；最好跟最低、最高讀數和靜止心率一起看（檔案裡沒有靜止心率時，這行會直接寫明）。</li>
 <li>有些日子沒資料時，多一行「Missing days」：可能是沒戴裝置、沒有記錄，或那種資料的「健康」權限沒開；許願精靈分不出是哪一種。</li>
 <li>總覽表多一欄「Readings per day」：取平均的資料，平均一天有幾筆讀數。</li>
 <li>每天的數值表裡，取平均的資料會在括號裡附上當天最低和最高的讀數，例如 72.4 (51.0–141.0)。</li>

@@ -147,7 +147,9 @@ It is not suited for diagnosis or treatment advice; anything concerning is for a
 <p id="summary-v3">Since 2.8, a Markdown AI summary also has:</p>
 <ul>
 <li>a "Format: Wish Genie summary v3" line, so a program or an AI can tell which layout it's reading.</li>
-<li>in the "Data" line: the data comes from Apple Health on this iPhone, including Apple Watch and other devices that write to Health, and each daily average (heart rate, for example) is the mean of all readings that day. When heart rate is in the summary, it also says that Apple Watch measures heart rate much more often during workouts, so on workout days the heart rate average leans toward workout heart rate, and that it's best read together with the lowest and highest readings and resting heart rate.</li>
+<li>"(N complete days; today is not included)" in the "Period" line, so today's missing data isn't mistaken for a gap.</li>
+<li>in the "Data" line: the data comes from Apple Health on this iPhone, including Apple Watch and other devices that write to Health, and each daily average (heart rate, for example) is the mean of all readings that day.</li>
+<li>a "Heart rate note" line when heart rate is in the summary: Apple Watch measures heart rate much more often during workouts, so a higher daily average on a workout day usually reflects exercise, not a change at rest; read it together with the lowest and highest readings and resting heart rate (if resting heart rate isn't in the file, the note says so).</li>
 <li>a "Missing days" line when some days have no data: that can mean no device was worn, nothing was recorded, or Health access is off for that kind; Wish Genie can't tell which.</li>
 <li>a "Readings per day" column in the Overview: for averaged kinds, how many readings there were on an average day.</li>
 <li>in the daily table, averaged kinds show the day's lowest and highest reading in parentheses, for example 72.4 (51.0–141.0).</li>
