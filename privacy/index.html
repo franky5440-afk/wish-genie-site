@@ -26,7 +26,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/bg/clouds-tall.webp"><img src="../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Wish Genie: Health Export · Last updated: December 2, 2026</p>
+<p class="meta">Wish Genie: Health Export · Last updated: December 4, 2026</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -36,6 +36,7 @@
 <li><a href="#health-data">Health data</a></li>
 <li><a href="#dropbox-google-drive-and-onedrive">Dropbox, Google Drive and OneDrive</a></li>
 <li><a href="#email">Sending email from your own account</a></li>
+<li><a href="#google-user-data">Google user data</a></li>
 <li><a href="#ask-ai">Ask AI (OpenRouter)</a></li>
 <li><a href="#what-stays-on-your-iphone">What stays on your iPhone</a></li>
 <li><a href="#purchases">Purchases</a></li>
@@ -77,6 +78,42 @@
 <li>The sign-in is stored in the iPhone Keychain, available only on this device and not synced to iCloud Keychain. "Disconnect" removes it from your iPhone; to revoke access completely, also remove Wish Genie from the connected apps in your Google or Microsoft account settings.</li>
 <li>The recipient you choose (for example an AI assistant's email address) receives your health data, and that service's own privacy terms apply.</li>
 <li>Wish Genie's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+</ul>
+
+<h2 id="google-user-data">Google user data</h2>
+<p>This section covers the data Wish Genie gets from your Google Account when you connect Google Drive or Gmail.</p>
+<h3>What the app accesses</h3>
+<ul>
+<li><strong>Google Drive</strong> (<code>drive.file</code>): only files the app itself created in its "Wish Genie" folder. It cannot see or open any other file in your Drive.</li>
+<li><strong>Gmail</strong> (<code>gmail.send</code>, plus <code>openid</code> and <code>email</code>): permission to send messages from your address, and your account's email address. It cannot read, search, change or delete your mail or your contacts.</li>
+<li>Your Google sign-in tokens (access and refresh tokens) issued by Google.</li>
+</ul>
+<h3>How the app uses it</h3>
+<ul>
+<li>Drive access is used only to upload the exports you set up, into the "Wish Genie" folder, and to update the app's own "latest" file if you turn that on.</li>
+<li>Gmail access is used only to send the messages your tasks create: the export you set up, to the recipient you entered.</li>
+<li>Your email address is used only to show which account is connected.</li>
+<li>Google user data is never used for advertising, never sold, and never used to develop, improve or train any AI or machine-learning model, including generalized models. It is never sent to Ask AI (OpenRouter) or to any model provider.</li>
+</ul>
+<h3>Sharing, transfer and disclosure</h3>
+<ul>
+<li>We (the developer) do not receive Google user data. The app has no server: your tokens and email address stay on your iPhone, and requests go directly from your iPhone to Google.</li>
+<li>We do not share, transfer, sell or disclose Google user data to anyone. The only places it goes are Google itself (to upload your file or send your message) and, for Gmail, the recipient you chose, who receives the message you asked the app to send.</li>
+<li>No third-party analytics, advertising or tracking code is in the app, so no third party receives Google user data through the app.</li>
+<li>We would disclose information only if required by law, and since we never receive Google user data, we have none to disclose.</li>
+</ul>
+<h3>How the data is protected</h3>
+<ul>
+<li>All requests to Google use HTTPS (TLS encryption in transit).</li>
+<li>Sign-in uses Google's own page shown by iOS, with OAuth 2.0 and PKCE. The app never sees your Google password.</li>
+<li>Tokens and your account email address are stored in the iPhone Keychain (hardware-backed encrypted storage), set to "this device only": they are not synced to iCloud Keychain and are not restored to another device from a backup.</li>
+</ul>
+<h3>Retention and deletion</h3>
+<ul>
+<li>Tokens and your account email address are kept on your iPhone only while the account is connected. Tapping "Disconnect" deletes them from your iPhone immediately. For Google Drive, Disconnect also asks Google to revoke the app's access.</li>
+<li>We keep no copy of any Google user data, so there is nothing for us to retain or delete on our side.</li>
+<li>Files the app uploaded stay in your Google Drive, and sent messages stay in your Gmail Sent folder, under your control; you can delete them in Google Drive or Gmail at any time.</li>
+<li>To revoke access completely at any time (including from another device), remove Wish Genie at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>. You can also email us (see <a href="#contact">Contact</a>) with any question or deletion request.</li>
 </ul>
 
 <h2 id="ask-ai">Ask AI (OpenRouter)</h2>
