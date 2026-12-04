@@ -84,7 +84,7 @@
 </ul>
 
 <h2 id="when-automatic-exports-run">4. 自動匯出什麼時候跑</h2>
-<p>自動匯出在 iOS 給 App 背景執行時間時才會跑，確切時間由系統決定，可能比排定的時間晚。晚跑不會改掉排定的時間：排在 12:30 的每日任務，之後還是在 12:30 左右跑；錯過好幾次的話，只會補送一次。iPhone 鎖著時讀不到健康資料，剛好碰上的那一次會先等著。改了每天或每週任務的時間之後，下一次執行是存檔之後第一個到的時間，已經過去的不會補送。想馬上補送：打開許願精靈（會送出所有到期的任務）、點小工具上的「補送」，或在任務裡打開「沒送出時提醒我」。任務出現錯誤訊息時，請看<a href="../support/#messages">訊息是什麼意思</a>。</p>
+<p>自動匯出在 iOS 給 App 背景執行時間時才會跑，確切時間由系統決定，可能比排定的時間晚。晚跑不會改掉排定的時間：排在 12:30 的每日任務，之後還是在 12:30 左右跑；錯過好幾次的話，只會補送一次。iPhone 鎖著時讀不到健康資料，剛好碰上的那一次會先等著。2.9 起，健康 App 有新的步數或心率時，許願精靈會請 iOS 叫醒它，所以解鎖 iPhone 後，到期的任務不用打開 App 也可能很快送出，小工具的三個數字也會跟著更新（最多 30 分鐘一次）；什麼時候叫醒仍由 iOS 決定。改了每天或每週任務的時間之後，下一次執行是存檔之後第一個到的時間，已經過去的不會補送。想馬上補送：打開許願精靈（會送出所有到期的任務）、點小工具上的「補送」，或在任務裡打開「沒送出時提醒我」。任務出現錯誤訊息時，請看<a href="../support/#messages">訊息是什麼意思</a>。</p>
 
 <h2 id="data">5. 會匯出什麼</h2>
 <p>80 多種健康資料，分組方式跟 App 裡一樣：</p>
@@ -115,14 +115,14 @@
 <ul>
 <li><strong>JSON 或 CSV。</strong>每一筆都有獨一無二的 ID，你的伺服器或程式可以放心略過重複的。</li>
 <li><strong>欄位：</strong>每一筆有 type、start、end、value、unit、source、uuid。睡眠每一段一筆，value 是分鐘數，另外附上 stage 階段：deep（深層）、rem（REM）、core（核心）、awake（清醒）、inBed（躺在床上），或 unspecified（睡著了，但沒有記錄是哪個階段）。</li>
-<li><strong>體能訓練：</strong>每一次運動一筆，value 是運動了幾分鐘。另外附上運動種類（例如 running），有記錄的話也包含距離（公尺）、活動熱量（kcal）、平均和最高心率、是不是室內。JSON 放在「workout」物件裡；CSV 檔有 6 個 workout_ 開頭的欄位，不是體能訓練的列就留空。</li>
+<li><strong>體能訓練：</strong>每一次運動一筆，value 是運動了幾分鐘。另外附上運動種類（例如 running），有記錄的話也包含距離（公尺）、活動熱量（kcal）、平均和最高心率、是不是室內。JSON 放在「workout」物件裡；CSV 檔有 6 個 workout_ 開頭的欄位，不是體能訓練的列就留空。2.9 起，有記錄的話還會有爬升高度、溫度、濕度、平均 METs、靜息能量，游泳另有泳池長度、在泳池還是開放水域、划手次數（JSON：elevationAscentMeters、temperatureCelsius、humidityPercent、averageMETs、basalEnergyKcal、swimLapLengthMeters、swimLocation、swimStrokeCount；CSV：最後面多 8 個 workout_ 欄位，見下面）。</li>
 <li><strong>站立時數：</strong>每小時一筆，那個小時有站起來 value 是 1，沒有是 0（category 是 stood 或 idle）。<strong>正念分鐘數：</strong>每一段一筆，value 是分鐘數。</li>
 <li><strong>心理狀態：</strong>每一筆紀錄一筆，value 是 valence（愉快程度），從 −1（非常不愉快）到 +1（非常愉快）。另外附上種類（momentaryEmotion 是當下情緒，dailyMood 是整天心情）、分級（例如 slightlyPleasant），以及當時選的標籤（例如 calm、stressed）和相關面向（例如 work、family）。JSON 放在「stateOfMind」物件裡。</li>
 <li><strong>活動圓圈：</strong>每天一筆，value 是合上幾個圈（0 到 3）。另外附上每個圈的實際值和目標（活動圈是 kcal、運動圈是分鐘、站立圈是小時），以及那天是不是暫停了圓圈。JSON 放在「rings」物件裡。</li>
 <li><strong>經期追蹤：</strong>每一筆紀錄一筆，value 是分鐘數。月經附上流量（unspecified、light、medium、heavy 或 none），有記錄的話也標出是不是週期的第一天。排卵測試結果是 negative、luteinizingHormoneSurge、estrogenSurge 或 indeterminate；子宮頸黏液品質是 dry、sticky、creamy、watery 或 eggWhite。JSON 放在「category」物件裡（value 和 cycleStart）。</li>
 <li id="health-notifications"><strong>健康通知</strong>（2.1 起）：「健康」App 記錄的通知，原樣匯出，許願精靈不做任何判讀。每一則通知一筆，value 是 1（單位 count），start 和 end 照記錄（有些通知涵蓋一段時間）。步行穩定性、心適能、噪音和耳機通知另外附上 Apple 的分類（initialLow、initialVeryLow、repeatLow 或 repeatVeryLow；lowFitness；momentaryLimit；sevenDayLimit）。Apple 有提供的話，也會附上心率門檻（bpm）、音量（dBASPL）、音量持續的秒數，以及最大攝氧量和它的門檻（mL/(kg·min)）；JSON 放在「event」物件裡（heartRateThreshold、audioLevel、audioDuration、vo2Max、vo2MaxThreshold）。心房顫動記錄和步行穩定性是百分比，呼吸障礙是次數，跟其他數值一樣。心房顫動記錄一週一筆，日期要包含那一週的開頭（星期一）才拿得到。2.2 起的高血壓通知做法一樣，但需要 iOS 26.2 以上，較舊的 iOS 不會出現在資料清單裡。</li>
 <li id="ecg"><strong>心電圖</strong>（2.2 起）：Apple Watch 記錄的心電圖，原樣匯出，許願精靈不做任何判讀。每一次記錄一筆，value 是 1（單位 count），附上「健康」App 提供的欄位。JSON 放在「ecg」物件裡，只寫有值的欄位：classification（例如 sinusRhythm、atrialFibrillation、inconclusiveLowHeartRate、inconclusiveHighHeartRate、inconclusivePoorReading、inconclusiveOther、notSet 或 unrecognized；這一版不認得的值會寫成 unknown_ 加數字）、symptomsStatus（notSet、none 或 present）、averageHeartRate（bpm）、samplingFrequency（Hz）和 numberOfVoltageMeasurements。<strong>含電壓波形：</strong>這個開關預設關閉，只在勾了心電圖、檔案內容是原始資料、格式是 JSON 時才會出現。打開後，「ecg」物件裡多一個「waveform」物件：{"lead": "appleWatchSimilarToLeadI", "unit": "µV", "voltages": [...]}。電壓的單位是微伏，最多兩位小數，照時間順序排列。裡面沒有時間：第 i 個點（從 0 算起）的時間是這筆記錄的 start 加上 i ÷ samplingFrequency 秒。每一筆記錄大約多 0.1 MB。CSV 永遠沒有波形，捷徑匯出也沒有。心電圖只放在原始資料的匯出裡，不會進每小時／每天彙總、AI 摘要或「問 AI」。</li>
-<li><strong>CSV 欄位：</strong>在 6 個 workout_ 欄位之後，CSV 檔最後面再多 24 個欄位，不是這幾種資料的列就留空：category、cycle_start、mood_kind、mood_valence、mood_classification、mood_labels、mood_associations（標籤和相關面向用 ; 分隔）、rings_move_kcal、rings_move_goal_kcal、rings_exercise_min、rings_exercise_goal_min、rings_stand_h、rings_stand_goal_h、rings_paused，2.1 起再加 heart_rate_threshold、audio_level、audio_duration、vo2max、vo2max_threshold，2.2 起再加 ecg_classification、ecg_avg_hr、ecg_symptoms、ecg_sampling_hz、ecg_points，總共 38 欄。新欄位都加在原本的欄位後面，原本的欄位沒有變，照欄名讀取的程式不受影響。</li>
+<li><strong>CSV 欄位：</strong>在 6 個 workout_ 欄位之後，CSV 檔最後面再多 24 個欄位，不是這幾種資料的列就留空：category、cycle_start、mood_kind、mood_valence、mood_classification、mood_labels、mood_associations（標籤和相關面向用 ; 分隔）、rings_move_kcal、rings_move_goal_kcal、rings_exercise_min、rings_exercise_goal_min、rings_stand_h、rings_stand_goal_h、rings_paused，2.1 起再加 heart_rate_threshold、audio_level、audio_duration、vo2max、vo2max_threshold，2.2 起再加 ecg_classification、ecg_avg_hr、ecg_symptoms、ecg_sampling_hz、ecg_points，再來是（2.9 起）workout_elev_up_m、workout_temp_c、workout_humidity_pct、workout_avg_mets、workout_basal_kcal、workout_lap_length_m、workout_swim_location（pool 或 openWater）、workout_strokes，總共 46 欄。新欄位都加在原本的欄位後面，原本的欄位沒有變，照欄名讀取的程式不受影響。</li>
 <li><strong>要注意的地方：</strong>活動圓圈只在任務執行或手動匯出時讀取，iOS 不會為了它在背景叫醒 App。如果你的活動圈是用「活動時間」（分鐘）當目標，「合上幾圈」不會算到活動圈，因為只比對大卡。同一個小時有多支裝置記錄站立時，站立時數可能會多算。跨過午夜的正念，整段算在開始的那一天。</li>
 <li><strong>單位</strong>每種資料固定，例如血壓是 mmHg、血糖是 mg/dL、身高是 cm。百分比是 0 到 100。</li>
 <li><strong>檔名</strong>像 WishGenie-&lt;任務&gt;-&lt;UTC 時間&gt;.json。REST API 收到的請求內容跟檔案一樣。</li>
@@ -210,6 +210,7 @@ It is not suited for diagnosis or treatment advice; anything concerning is for a
 <p>首頁顯示三格，一大兩小（一開始是心率、步數和睡眠）。點格子可以看圖表。要換格子，點首頁的「自訂」或到「設定 › 顯示的指標」，點一格再選它要顯示什麼（血壓、身高、營養、體能訓練、站立時數、活動圓圈、心理安康、經期追蹤、健康通知、心電圖和運動路線不能放在格子上），主畫面小工具（小、中、大三種尺寸）也會顯示這三格，大尺寸還會畫出第一格今天的走勢。體重、最大攝氧量這類偶爾才量的，會顯示最近 30 天內最新的一筆和日期。iPhone 鎖著時小工具的數值會遮住。有啟用中的任務時，小工具上還會有「補送」按鈕：點了會打開許願精靈，送出到期的任務並顯示結果。</p>
 
 <p id="charts"><strong>全部指標與圖表（2.7 起）：</strong>點首頁「自訂」旁邊的「全部指標 ›」，可以看許願精靈能畫圖的所有健康資料（63 種），分組跟替任務選資料時一樣，最上面可以搜尋。每一列顯示最近的數值和最近 7 天的小圖（體重這類偶爾才量的是 30 天）。點一列，或點首頁的格子，就會打開那一項的圖表，可以切換「今天」（每小時）、7 天、30 天、90 天；偶爾才量的沒有「今天」，預設看 30 天，每天一個點。圖上面會依種類列出數字，例如步數的每日平均、總計和最高的一天，心率的最低和最高，睡眠各階段的平均時間，以及跟前一段同樣長度的期間比起來的變化。今天那根長條顏色比較淡、標著「到目前」；平均只算過完的日子，跟 AI 摘要一樣。「健康」沒有分享給許願精靈的日子會畫成斜線，不會畫成 0（見<a href="#limited-history">第 1 節</a>）。點星號可以把它加進清單最上面的「最愛」。「匯出這個指標」會打開手動匯出，指標和期間都幫你填好（手動匯出需要基本版）。要選了才會詢問權限的種類（例如經期追蹤、心理安康、健康通知、心電圖、運動路線）、體能訓練和活動圓圈沒有圖表。圖表免費，都在你的 iPhone 上畫，不會把資料送到任何地方。</p>
+<p id="workouts"><strong>運動紀錄（2.9 起）：</strong>點首頁「全部指標 ›」旁邊的「運動 ›」（或「全部指標」裡「活動」組最上面的「運動紀錄」），可以看健康 App 裡的運動紀錄，最新的在上面、照月份分段。右上角的篩選按鈕可以只看一種運動，例如跑步；有路線的運動旁邊有小地圖圖示。點一筆可以看它的數字（時間、距離、活動能量、平均和最高心率、開始和結束、室內或戶外、記錄的裝置，有記錄的話還有爬升高度、溫度、濕度、平均 METs、靜息能量和游泳資訊）、這次運動的心率圖（附平均線），戶外運動有錄路線的話還有路線地圖，標出開始和結束。許願精靈還沒要過運動路線權限時，點「顯示路線地圖」，iOS 會問你。地圖只用健康 App 裡存的路線，許願精靈不使用定位服務，也不顯示你目前的位置。「匯出這筆運動」只分享這一筆：JSON、CSV，有路線的還能選 GPX（需要基本版，跟手動匯出一樣）。如果健康 App 只分享最近的資料（見<a href="#limited-history">第 1 節</a>），清單最後會寫更早的運動沒有分享給許願精靈。清單和詳情免費，除非你匯出，什麼都不會送出去。</p>
 
 <h2 id="plans">12. 方案</h2>
 <ul>
@@ -221,7 +222,7 @@ It is not suited for diagnosis or treatment advice; anything concerning is for a
 <p>價格以方案畫面和 App Store 頁面顯示的為準（依你所在地區的幣別）。在別的裝置買過或重新安裝了？到「設定」點「恢復購買」。</p>
 
 <h2 id="privacy">13. 隱私</h2>
-<p>我們不收集任何資料，你的健康資料直接從 iPhone 送到你設定的目的地（Email 是從你自己的 Outlook 帳號寄到你填的地址）。雲端登入資訊、機密標頭和含密碼的網址都存在這台 iPhone 的鑰匙圈。只有在你使用「問 AI」時，資料才會送到 AI 服務：摘要和你的問題會從 iPhone 送到 OpenRouter，以及你選的模型背後的公司；打開「回答附上出處」時，AI 寫的搜尋字詞也會送到 Exa。AI 摘要檔只會送到你分享或設定的地方，經期追蹤、健康通知和心電圖也永遠不會放進 AI 摘要或送給「問 AI」。運動路線裡有位置：只有你勾選運動路線時，許願精靈才會從「健康」讀取它，不使用定位服務，也只送到你匯出的地方，永遠不會放進 AI 摘要或「問 AI」。詳細內容見<a href="../privacy/">隱私權政策</a>。</p>
+<p>我們不收集任何資料，你的健康資料直接從 iPhone 送到你設定的目的地（Email 是從你自己的 Outlook 帳號寄到你填的地址）。雲端登入資訊、機密標頭和含密碼的網址都存在這台 iPhone 的鑰匙圈。只有在你使用「問 AI」時，資料才會送到 AI 服務：摘要和你的問題會從 iPhone 送到 OpenRouter，以及你選的模型背後的公司；打開「回答附上出處」時，AI 寫的搜尋字詞也會送到 Exa。AI 摘要檔只會送到你分享或設定的地方，經期追蹤、健康通知和心電圖也永遠不會放進 AI 摘要或送給「問 AI」。運動路線裡有位置：只有你勾選運動路線時，許願精靈才會從「健康」讀取它，不使用定位服務，也只送到你匯出的地方，永遠不會放進 AI 摘要或「問 AI」。路線地圖使用 Apple 的 MapKit 繪製。顯示地圖時，你的裝置會向 Apple 取得畫面範圍的地圖資料，Apple 如何處理請見 Apple 地圖與隱私權說明。許願精靈不會把你的路線或位置送給我們或任何其他人。詳細內容見<a href="../privacy/">隱私權政策</a>。</p>
 </article>
 </div>
 </main>
