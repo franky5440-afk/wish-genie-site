@@ -26,7 +26,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/bg/clouds-tall.webp"><img src="../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>Privacy Policy</h1>
-<p class="meta">Wish Genie: Health Export · Last updated: December 6, 2026</p>
+<p class="meta">Wish Genie: Health Export · Last updated: TODO-RELEASE</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -38,6 +38,7 @@
 <li><a href="#email">Sending email from your own account</a></li>
 <li><a href="#google-user-data">Google user data</a></li>
 <li><a href="#ask-ai">Ask AI (OpenRouter)</a></li>
+<li><a href="#diagnostics">Run history and diagnostics</a></li>
 <li><a href="#what-stays-on-your-iphone">What stays on your iPhone</a></li>
 <li><a href="#purchases">Purchases</a></li>
 <li><a href="#children">Children</a></li>
@@ -47,7 +48,7 @@
 </details></nav>
 <article class="prose">
 <h2 id="the-short-version">The short version</h2>
-<p>We don't collect any data. Wish Genie reads health data on your iPhone and sends it only to the destinations you set up yourself. We don't run servers, we don't use analytics or advertising, and the app contains no third-party tracking code. If you choose to use Ask AI, a summary of your health data and your questions are sent from your iPhone to OpenRouter and the AI model provider you pick; see <a href="#ask-ai">Ask AI</a> below.</p>
+<p>We don't collect your data. Wish Genie reads health data on your iPhone and sends it only to the destinations you set up yourself. We don't run servers, we don't use analytics or advertising, and the app contains no third-party tracking code. If you choose to use Ask AI, a summary of your health data and your questions are sent from your iPhone to OpenRouter and the AI model provider you pick; see <a href="#ask-ai">Ask AI</a> below. If you ask us for help and choose to send us a diagnostics file, we receive only what's in that file, and it contains no health values; see <a href="#diagnostics">Run history and diagnostics</a>.</p>
 
 <h2 id="health-data">Health data</h2>
 <ul>
@@ -56,7 +57,7 @@
 <li id="routes"><strong>Workout routes</strong> contain locations (the GPS track of an outdoor workout). The app asks for them only when you choose Workout Routes in a task or an export, reads them only from the Health app, and doesn't use Location Services. Routes are exported only as GPX files to the destination you picked or a file you share, and are never put in an AI summary or sent with Ask AI. Route maps in the app are drawn with Apple's MapKit. To show a map, your device gets map data for the area on screen from Apple; see Apple's Maps &amp; Privacy page for how Apple handles it. Wish Genie doesn't send your routes or location to us or to anyone else.</li>
 <li id="ecg"><strong>ECG</strong> (electrocardiograms) is read from the Health app only when you choose ECG in a task or an export, including the voltage waveform if you turn on "Include voltage waveform". It is sent only to the destination you set up or a file you share, never through our servers, and is never put in an AI summary or sent with Ask AI.</li>
 <li>On iOS 27 you may choose to share only recent Health data with the app. The app then asks the Health app, on your iPhone, from which day each kind is shared, only to label earlier days as "not shared" in summaries and exports. This information stays on your iPhone.</li>
-<li>Health data is sent only when you give Genie a task (an export) or start a manual export, and only to the destination you picked: your own iCloud Drive, a Dropbox, Google Drive or OneDrive account you connect, a REST API endpoint you enter, an email address you enter (sent from your own Outlook account), a file you share, or, when you use Ask AI, OpenRouter and the model provider you pick. Those destinations are run by you or by a service you chose, and their own privacy terms apply.</li>
+<li>Health data is sent only when you give Genie a task (an export) or start a manual export, and only to the destination you picked: your own iCloud Drive, a Dropbox, Google Drive or OneDrive account you connect, a REST API endpoint you enter, an email address you enter (sent from your own Outlook or Gmail account), a file you share, or, when you use Ask AI, OpenRouter and the model provider you pick. Those destinations are run by you or by a service you chose, and their own privacy terms apply.</li>
 <li>We never receive, see or store your health data, and we don't use it for advertising, marketing or data mining.</li>
 </ul>
 
@@ -128,11 +129,21 @@
 <li>To show the list of models, the app downloads OpenRouter's public model list. That request contains no health data and no key.</li>
 </ul>
 
+<h2 id="diagnostics">Run history and diagnostics</h2>
+<ul>
+<li><strong>Run history</strong> (since version 3.0): the app keeps a record of the last 30 days on your iPhone, so you can see in Settings › "Run history" when tasks ran. Each entry has the time, what started the run (for example Background App Refresh, a Health app wake-up or opening the app) and each task's result as a short code (for example sent and how many records, nothing new, postponed because the iPhone was locked, or failed with an error code). It contains no health values, names, web addresses or email addresses. It is stored in the app's private storage, excluded from backups, and never sent anywhere by itself.</li>
+<li><strong>Diagnostics file</strong>: only when you tap "Export diagnostics", the app builds a plain text file on your iPhone and shows it to you in full before you share it. It contains the app version and build, iOS version, device model, the app's language and your plan type (no purchase or transaction details); whether Background App Refresh, Low Power Mode and notifications are on, whether Health access has been asked for, and the day from which Health shares data (iOS 27); which kinds of data wake the app up and the time of their latest reading (no values); for each task, numbered instead of named: on or off, destination type, schedule, contents, format, number of data kinds, last result and next due time; when the widgets were last updated; and the run history of the last 14 days. It contains no health values, task or destination names, web addresses, email addresses, folder paths, keys or sign-ins.</li>
+<li>You decide whether to send the file and how, using the iOS share sheet (for example Mail, Messages or Files). The app never sends it by itself. We receive it only if you choose to send it to us, for example by email, and we use it only to find out what went wrong and answer you. We don't use it for advertising or tracking, and we don't link it to any other data. Email us if you'd like us to delete it (see <a href="#contact">Contact</a>).</li>
+<li>The app also writes short technical notes to the iPhone's own system log (what started a run and each task's result code), without health values, names or web addresses.</li>
+</ul>
+
 <h2 id="what-stays-on-your-iphone">What stays on your iPhone</h2>
 <ul>
 <li><strong>Settings</strong> (your tasks, destination names and hosts, export history): stored in the app's private storage. Like other app data, they can be included in your iPhone backup.</li>
 <li><strong>Secrets</strong> (API keys, secret headers, URLs that contain a token, the sign-in and account email for Dropbox, Google Drive, OneDrive and email (Outlook and Gmail), and the OpenRouter key): stored in the iPhone Keychain, available only on this device and not synced to iCloud Keychain.</li>
-<li><strong>Home Screen widget</strong>: today's summary values (for example total steps and the latest heart rate) are saved so the widget can show them. This file is excluded from backups, and the values are hidden while your iPhone is locked.</li>
+<li><strong>Widgets</strong>: today's summary values (for example total steps and the latest heart rate) are saved so the widgets can show them, and since version 3.0 also the daily values of the metrics you put on a Metric Chart widget, and the names, status and times of your tasks for the Task Status widget (no health values). These files are excluded from backups, and the values are hidden while your iPhone is locked; on the Lock Screen they appear only once your iPhone is unlocked.</li>
+<li><strong>Notifications after a task runs</strong> (since version 3.0, only if you turn them on): the app creates them on your iPhone as local notifications with the task's name and whether it sent, without health values. They don't go through us or any push server.</li>
+<li><strong>Settings file</strong> (since version 3.0, only when you tap "Export settings"): a file with your destinations and tasks (including destination names and addresses), without passwords, keys, secret headers or sign-ins. It goes only where you save or share it.</li>
 <li><strong>Ask AI conversations</strong> (the summary sent, your questions and the answers): saved only on this iPhone, protected while your iPhone is locked, and excluded from iCloud and backups. You can delete one or all of them at any time. A report you save contains only the questions and answers, and goes only where you share it.</li>
 </ul>
 
