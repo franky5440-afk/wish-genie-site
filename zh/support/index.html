@@ -117,10 +117,10 @@
 <li><strong>Dropbox／Google 雲端硬碟／OneDrive 拒絕了這次請求（HTTP 401 或 403）。</strong>確認那個帳號還能存檔（例如沒有變成唯讀），或重新連結。</li>
 <li><strong>Dropbox／Google 雲端硬碟／OneDrive 找不到要存檔的資料夾（HTTP 404）。</strong>一直發生的話，請重新連結帳號。</li>
 <li><strong>Dropbox／Google 雲端硬碟／OneDrive 的空間滿了。</strong>清出一些空間，下一次會再試。</li>
-<li><strong>Email 帳號需要重新連結。</strong>Outlook 的登入過期或被取消了。打開 Email 目的地，點「重新連結」再登入一次。</li>
+<li><strong>Email 帳號需要重新連結。</strong>Outlook 或 Gmail 的登入過期或被取消了。打開 Email 目的地，點「重新連結」再登入一次。</li>
 <li><strong>沒有拿到寄信權限，請重新連結並勾選「傳送電子郵件」。</strong>登入完成了，但沒有給寄信的權限。重新連結，並允許寄信。</li>
 <li><strong>這次的檔案超過 3 MB，Email 寄不了。</strong>請縮短資料範圍，或讓這個任務改送到雲端目的地。</li>
-<li><strong>郵件服務拒絕寄出。</strong>Outlook 不接受這封信（會附 HTTP 代碼）。請稍後再試，或重新連結 Email 帳號。</li>
+<li><strong>郵件服務拒絕寄出。</strong>Outlook 或 Gmail 不接受這封信（會附 HTTP 代碼）。請稍後再試，或重新連結 Email 帳號。</li>
 <li><strong>連不上伺服器，請檢查網路連線。</strong>檢查 iPhone 的網路。如果是家裡區域網路的伺服器，確認連的是同一個 Wi-Fi，而且允許了「區域網路」（見下面的<a href="#local-network">可以送到家裡區域網路的伺服器嗎？</a>）。</li>
 <li><strong>伺服器拒絕了請求（HTTP 401 或 403）。</strong>你的伺服器不接受這次請求：請檢查目的地標頭裡的 API 金鑰或權杖。</li>
 <li><strong>找不到這個網址（HTTP 404）。</strong>請檢查目的地的網址。</li>
@@ -156,7 +156,7 @@
 <p>如果你的 AI 工具能定時讀雲端的檔案，就可以。交給精靈一件事，每天把 AI 摘要送到 iCloud 雲碟、Dropbox、Google 雲端硬碟或 OneDrive，在任務裡打開「另存一份最新版」，再設定你的 AI 工具（例如 ChatGPT、Claude 或 Gemini，或是你自己跑的 AI agent）在任務送出時間之後一段時間，定時讀開關下面顯示的那個固定檔名。用 iCloud 雲碟或 Dropbox 的話，可以直接送到你的工具本來就在讀的資料夾（<a href="#own-folder">見上面</a>）。工具能不能連你的雲端、能不能排程，要看那個工具和你在那邊的方案。許願精靈不會把檔案送給任何 AI 服務：是你的工具從你的雲端讀，那家公司就會收到這些健康資料。自動任務需要高級版。一步一步的做法見<a href="../guide/#ai-schedule">使用說明</a>。</p>
 
 <h3 id="email">精靈可以把資料寄給我的 AI 助理嗎？</h3>
-<p>可以，2.6 起。新增一個 Email 目的地，用你的 Outlook 帳號（個人 Microsoft 帳號）登入，填上 AI 助理給你的收件地址，任務就會照你設定的時間寄過去。信從你自己的地址、直接從 iPhone 寄出；精靈只要求寄信的權限，讀不到你的信。AI 摘要放在信件內文，助理收到就能直接讀；JSON、CSV、GPX 當附件，一封最多 3 MB。有些助理只收你核准過的寄件地址，請把你的 Outlook 地址加進去。「已送出」代表 Outlook 收下了這封信；地址填錯的話，退信會回到你自己的信箱。收件的服務會依它自己的隱私政策處理你的資料。Gmail 目前還不能用。要高級版。一步一步怎麼做：<a href="../guide/#email">使用說明</a>。</p>
+<p>可以，2.6 起。新增一個 Email 目的地，用你的 Outlook 帳號（個人 Microsoft 帳號）或 Gmail 帳號（2.9.1 起）登入，填上 AI 助理給你的收件地址，任務就會照你設定的時間寄過去。信從你自己的地址、直接從 iPhone 寄出；精靈只要求寄信的權限，讀不到你的信。AI 摘要放在信件內文，助理收到就能直接讀；JSON、CSV、GPX 當附件，一封最多 3 MB。有些助理只收你核准過的寄件地址，請把你的 Outlook 或 Gmail 地址加進去。「已送出」代表 Outlook 或 Gmail 收下了這封信；地址填錯的話，退信會回到你自己的信箱。收件的服務會依它自己的隱私政策處理你的資料。用 Gmail 的話，Google 同意頁如果有「傳送電子郵件」的方框要勾選。要高級版。一步一步怎麼做：<a href="../guide/#email">使用說明</a>。</p>
 
 <h3 id="cycle-ai">經期資料會送給 AI 嗎？</h3>
 <p>不會。經期追蹤（月經、點狀出血、排卵測試、子宮頸黏液和週期相關通知）永遠不會放進 AI 摘要或每小時／每天彙總，也不會送給「問 AI」。它只出現在原始資料（JSON 或 CSV）的匯出裡，而且只送到你指定的目的地。如果你自己把這種檔案分享給 AI App，那家公司就會收到。心理狀態在 AI 摘要裡是每天 valence 的平均（−1 非常不愉快到 +1 非常愉快）和筆數。</p>
