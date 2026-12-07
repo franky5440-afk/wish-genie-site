@@ -48,6 +48,7 @@
 <li><a href="#widgets">有哪些小工具？</a></li>
 <li><a href="#ai">可以把健康資料給 ChatGPT、Claude 或 Gemini 分析嗎？</a></li>
 <li><a href="#ai-schedule">可以讓 ChatGPT、Claude 或 Gemini 每天自己讀我的匯出檔嗎？</a></li>
+<li><a href="#ai-agent-computer">可以讓電腦上的 AI agent（例如 Claude Code、Codex 或 Antigravity）每天讀我的匯出檔嗎？</a></li>
 <li><a href="#email">精靈可以把資料寄給我的 AI 助理嗎？</a></li>
 <li><a href="#cycle-ai">經期資料會送給 AI 嗎？</a></li>
 <li><a href="#ai-training">AI 公司會拿我送出的內容去訓練模型嗎？</a></li>
@@ -178,6 +179,16 @@
 <p>Google 雲端硬碟和 OneDrive 不行，照舊存在精靈自己的資料夾。它們的 App 不讓別的 App 從位置清單存檔進去；精靈登入它們時拿到的權限也只到自己的資料夾，看不到、也改不了你其他的檔案。要放寬就得跟你要整個雲端硬碟的權限。檔案想放別的地方的話，可以改送到 iCloud 雲碟自己選的資料夾，或用電腦上的同步工具搬過去。</p>
 <h3 id="ai-schedule">可以讓 ChatGPT、Claude 或 Gemini 每天自己讀我的匯出檔嗎？</h3>
 <p>如果你的 AI 工具能定時讀雲端的檔案，就可以。交給精靈一件事，每天把 AI 摘要送到 iCloud 雲碟、Dropbox、Google 雲端硬碟或 OneDrive，在任務裡打開「另存一份最新版」，再設定你的 AI 工具（例如 ChatGPT、Claude 或 Gemini，或是你自己跑的 AI agent）在任務送出時間之後一段時間，定時讀開關下面顯示的那個固定檔名。用 iCloud 雲碟或 Dropbox 的話，可以直接送到你的工具本來就在讀的資料夾（<a href="#own-folder">見上面</a>）。工具能不能連你的雲端、能不能排程，要看那個工具和你在那邊的方案。許願精靈不會把檔案送給任何 AI 服務：是你的工具從你的雲端讀，那家公司就會收到這些健康資料。自動任務需要高級版。一步一步的做法見<a href="../guide/#ai-schedule">使用說明</a>。</p>
+
+<h3 id="ai-agent-computer">可以讓電腦上的 AI agent（例如 Claude Code、Codex 或 Antigravity）每天讀我的匯出檔嗎？</h3>
+<p>可以，只要檔案在你的電腦上。許願精靈只負責把檔案放到你的雲端，AI agent 在你的電腦上讀，用的是你自己的帳號和方案。許願精靈不會登入這些服務，也碰不到你的 AI 帳號。</p>
+<ol>
+<li>在許願精靈交給精靈一件事：每天把 AI 摘要（Markdown）送到 iCloud 雲碟或 Dropbox，並打開「另存一份最新版」，記下開關下面顯示的檔名。</li>
+<li>讓檔案出現在電腦上。登入同一個 Apple 帳號的 Mac，檔案在 iCloud 雲碟 › Wish Genie；給終端機或 AI agent 用的路徑是 <code>~/Library/Mobile Documents/iCloud~com~titanhardwaresource~healthautogenie/Documents/</code>。Dropbox 要裝 Dropbox 電腦版。如果你選了自己的資料夾，就用那個資料夾。Google 雲端硬碟和 OneDrive 也可以，只要它們的電腦版把精靈的資料夾放在你的電腦上。iCloud 雲碟有開「最佳化 Mac 儲存空間」的話，在 Finder 對資料夾按右鍵選「保留已下載項目」，檔案才會一直在 Mac 上。</li>
+<li>讓電腦每天在任務送出時間一小時以上之後，不開對話視窗跑一次 AI agent（背景匯出確切什麼時候跑是 iOS 決定的）。每個工具都有一行指令的模式：<code>claude -p "…"</code>（Claude Code）、<code>codex exec "…"</code>（Codex）或 <code>agy -p "…"</code>（Antigravity CLI）。用電腦的排程啟動它，例如 Mac 的 launchd 或 cron、Windows 的工作排程器；排程裡的指令可能要寫完整路徑。</li>
+<li>指令裡寫上檔案路徑和你想要什麼，例如：「讀 &lt;路徑&gt;。比較最近 7 天跟前一段期間，告訴我哪些變化比較大。不要做診斷。」摘要開頭有檔案說明，也寫了涵蓋的期間，AI agent 看得出資料是不是最新的。</li>
+</ol>
+<p>第一次跑時，macOS 可能會問終端機能不能取用 iCloud 雲碟的檔案，請允許。如果排程跑的時候讀不到檔案、自己手動跑卻可以，請到「系統設定 › 隱私權與安全性」給排程用的程式一樣的權限。那個時間電腦要開著、不能在睡眠。每個工具請照它自己的條款和方案使用；那家公司會收到這些健康資料，請看一下它的資料設定（例如對話會不會拿去訓練、會不會有人工審閱）。這些 AI 訂閱不能在別的 App 裡使用，所以許願精靈 App 內的<a href="../guide/#ask-ai">問 AI</a> 改用你自己的 OpenRouter 帳號。自動任務需要高級版。</p>
 
 <h3 id="email">精靈可以把資料寄給我的 AI 助理嗎？</h3>
 <p>可以，2.6 起。新增一個 Email 目的地，用你的 Outlook 帳號（個人 Microsoft 帳號）或 Gmail 帳號（2.9.1 起）登入，填上 AI 助理給你的收件地址，任務就會照你設定的時間寄過去。信從你自己的地址、直接從 iPhone 寄出；精靈只要求寄信的權限，讀不到你的信。AI 摘要放在信件內文，助理收到就能直接讀；JSON、CSV、GPX 當附件，一封最多 3 MB。有些助理只收你核准過的寄件地址，請把你的 Outlook 或 Gmail 地址加進去。「已送出」代表 Outlook 或 Gmail 收下了這封信；地址填錯的話，退信會回到你自己的信箱。收件的服務會依它自己的隱私政策處理你的資料。用 Gmail 的話，Google 同意頁如果有「傳送電子郵件」的方框要勾選。要高級版。一步一步怎麼做：<a href="../guide/#email">使用說明</a>。</p>
