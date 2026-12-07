@@ -23,4 +23,5 @@ home page, user guide, support and privacy policy, in English and Traditional Ch
 功能還沒上架的改動放分支，上架後才推；推完約 10 分鐘（Pages 快取）再 curl 線上頁驗。
 改了 `style.css` 就把所有頁面 `style.css?v=` 後面的日期換成當天（例：`?v=20261201`）：不換的話，瀏覽器可能拿新網頁配舊樣式，畫面會壞（2026-12-01 語言按鈕的地球圖示撐滿整頁就是這樣）。
 
-分享縮圖（2026-12-07 起）：Wish Genie 的中英 12 頁都有 og／twitter meta，圖在 `assets/og/wish-genie-en.jpg`、`wish-genie-zh.jpg`（1200×630；沒有這組 meta 時 iMessage 會隨便抓 hero 背景圖）。新增 Wish Genie 頁面要照抄同一組 meta（`og:url` 換成該頁網址）；首頁截圖或標語改了就重出這兩張圖。
+分享縮圖（2026-12-07 起）：Wish Genie 的中英 12 頁都有 og／twitter meta，圖在 `assets/og/wish-genie-en-v2.jpg`、`wish-genie-zh-v2.jpg`（1200×630；沒有這組 meta 時 iMessage 會隨便抓 hero 背景圖）。新增 Wish Genie 頁面要照抄同一組 meta（`og:url` 換成該頁網址）；首頁截圖或標語改了就重出這兩張圖。
+**排版規則（2026-12-07 v2）**：iMessage 顯示整張寬圖，LINE 只取正中間的正方形（x 285–915）縮成很小的圖 ⇒ 圖示、名稱、標語一律放在正中間 600px 寬內，兩側只放裝飾（手機截圖）。重出圖要換檔名（v3…）並改 12 頁的 `og:image`：LINE、iMessage 會照網址快取舊圖。
