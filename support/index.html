@@ -139,12 +139,18 @@
 <li><strong>The email service refused to send it.</strong> Outlook or Gmail didn't accept the message (the HTTP code is shown). Try again later, or reconnect the email account.</li>
 <li><strong>Couldn't reach the server.</strong> Check the iPhone's internet connection. For a server on your home network, make sure you're on the same Wi-Fi and Local Network access is allowed (see <a href="#local-network">Can I send to a server on my home network?</a> below).</li>
 <li><strong>The server refused the request (HTTP 401 or 403).</strong> Your server didn't accept the request: check the API key or token in the destination's headers.</li>
-<li><strong>The address wasn't found (HTTP 404).</strong> Check the destination's URL.</li>
+<li><strong>The address wasn't found (HTTP 404).</strong> Check the destination's URL. For WebDAV, the first folder after the server address (for example a NAS shared folder) must already exist.</li>
 <li><strong>The server tried to redirect (HTTP 3xx).</strong> Wish Genie doesn't follow redirects. Use the final address instead.</li>
 <li><strong>The server said the file is too large (HTTP 413).</strong> Raise your server's upload size limit, or split the task so each one sends fewer types.</li>
 <li><strong>The server asked us to slow down (HTTP 429), or the server ran into a problem (HTTP 5xx).</strong> A problem on the server side; the next run tries again. OneDrive sometimes returns HTTP 503 on the very first upload to an account; tap "Run now" to try again right away.</li>
 <li><strong>This destination's settings need fixing.</strong> Open the destination and check its fields.</li>
 <li><strong>A password or key is missing.</strong> Open the destination and enter the password or header value again.</li>
+<li><strong>The server didn't accept the username and password, or the password is missing.</strong> WebDAV or MQTT: open the destination and enter them again (tap "Check destination" on the task).</li>
+<li><strong>Home Assistant didn't accept the access token, or it's missing.</strong> In Home Assistant, create a new long-lived access token (your profile › Security) and paste it into the destination.</li>
+<li><strong>This Home Assistant token wasn't created by an administrator.</strong> Tokens from other accounts can read but can't create sensors. Sign in to Home Assistant as an administrator, create a long-lived access token there, and paste it into the destination.</li>
+<li><strong>This iPhone doesn't trust the server's certificate (for example, a self-signed one).</strong> Self-signed certificates aren't supported in this version. Use a certificate from a public certificate authority (for example Let's Encrypt), or, on your local network, use http:// instead (WebDAV, Home Assistant) or turn off TLS (MQTT; the message then says "the broker's certificate").</li>
+<li><strong>The server closed the connection after receiving the data.</strong> MQTT: the broker probably dropped a message bigger than its limit (Mosquitto 2.1 and later allow 2 MB by default; MQTT 3.1.1 can't tell the app why). Use hourly or daily values or an AI summary, pick less data, split it into several tasks, or raise the broker's message size limit (max_packet_size in Mosquitto).</li>
+<li><strong>This file is over MQTT's 256 MB limit.</strong> No MQTT message can be that big. Use a summary, pick less data, or split it into several tasks.</li>
 <li><strong>Something went wrong. Genie will try again.</strong> An unexpected error. If it keeps happening, email us and tell us when it happened.</li>
 <li><strong>The latest copy wasn't saved: …</strong> The main file was sent; only the extra copy under the fixed name failed, for the reason after the colon. See <a href="#latest">below</a>.</li>
 </ul>
@@ -248,7 +254,7 @@
 </ul>
 
 <h3 id="duo">Does Wish Genie work on iPhone Duo?</h3>
-<p>Yes. Since 1.8, when you unfold it the home screen shows your health tiles and your tasks side by side, and the task editor shows the sentence on the left and the choices on the right. When it's half open, the two columns stay on either side of the fold. On the outer display, Wish Genie looks the same as on other iPhones.</p>
+<p>Yes. Since 1.8, when you unfold it the home screen shows your health tiles and your tasks side by side, and the task editor shows the sentence on the left and the choices on the right. When it's half open, the two columns stay on either side of the fold. On the outer display, Wish Genie looks the same as on other iPhones. On iOS 27.1 and later, iOS may show a bar along the side of the screen with the tabs (for example on the outer display, or beside another app); since 3.1, the home screen's "Export once" button goes there too.</p>
 <h3 id="guide">Where did the task sentence go when I tap "Give Genie a task"?</h3>
 <p>Since 1.9, a new task is set up step by step: what it's for, which data, where to send it and how often. The last step shows the same task sentence, and you can still tap any highlighted word there to change it. If you prefer the full editor, tap "Show all settings" on the first step. Editing an existing task opens the full editor as before.</p>
 <h3 id="new-format">Why does a new AI summary task start as Markdown?</h3>
@@ -262,8 +268,11 @@
 <h3 id="json-format-changes">Will a format change break my program?</h3>
 <p>Not if it reads keys by name and ignores keys it doesn't know. Every JSON file has a "schemaVersion"; within one version keys are only added, and when the number goes up the changelog says what was added and whether any existing key changed (so far, 2 and 3 only added keys). If your program only accepts versions it knows, check the changelog when you see a new number. See "JSON format versions" in the <a href="../guide/#data">guide</a>.</p>
 
+<h3 id="home-assistant">Can Wish Genie send to Home Assistant, MQTT or my NAS?</h3>
+<p>Yes, since 3.1 (Premium). WebDAV saves files to a folder on your NAS or WebDAV server. Home Assistant gets today's values, the same ones the home screen shows, as sensors such as sensor.wishgenie_heart_rate; it needs a long-lived access token created by an administrator, and after Home Assistant restarts the sensors are gone until the next send (their history stays). MQTT publishes the same JSON as a JSON file to a topic on your broker. Each has "Test connection". Self-signed certificates aren't supported in this version: use a trusted certificate, or plain http:// (WebDAV, Home Assistant) or MQTT without TLS on your local network. How to set them up: <a href="../guide/#webdav">guide, section 2</a>.</p>
+
 <h3 id="local-network">Can I send to a server on my home network?</h3>
-<p>Yes. Besides HTTPS, the app accepts plain http:// for addresses on your own network: a name ending in .local (for example http://my-nas.local:8080), a private IP address (10.x.x.x, 172.16–31.x.x or 192.168.x.x), or localhost. Any other address needs HTTPS. The first time, iOS asks whether Wish Genie may connect to devices on your local network; tap Allow. If that first export fails while the question is on screen, tap "Export now" again. You can change this later in iOS Settings › Privacy &amp; Security › Local Network.</p>
+<p>Yes. Besides HTTPS, the app accepts plain http:// for addresses on your own network (since 3.1 also for WebDAV and Home Assistant, and MQTT without TLS): a name ending in .local (for example http://my-nas.local:8080), a private IP address (10.x.x.x, 172.16–31.x.x or 192.168.x.x), or localhost. Any other address needs HTTPS. The first time, iOS asks whether Wish Genie may connect to devices on your local network; tap Allow. If that first export fails while the question is on screen, tap "Export now" again. You can change this later in iOS Settings › Privacy &amp; Security › Local Network.</p>
 
 <h3 id="how-does-the-free-trial-work">How does the free trial work?</h3>
 <p>Open the plans screen and tap "Start 7-day free trial". Everything is unlocked for 7 days. It's free and never turns into a paid subscription. After it ends, widgets, charts, workouts, run history, diagnostics and settings backup stay free; manual export and Shortcuts need Basic, and automatic exports need Premium.</p>

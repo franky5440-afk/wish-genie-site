@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the Genie Apps Work Together · Wish Genie</title>
-<meta name="description" content="How Bite Genie: Nutrition Scan and Wish Genie: Health Export work together: Bite Genie writes nutrition to the Health app, and Wish Genie reads it from there and sends it to your cloud or REST API, or turns it into an AI summary.">
+<meta name="description" content="How Bite Genie: Nutrition Scan and Wish Genie: Health Export work together: Bite Genie writes nutrition to the Health app, and Wish Genie reads it from there and sends it to your cloud or your own server, or turns it into an AI summary.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wish Genie">
 <meta property="og:title" content="How the Genie Apps Work Together · Wish Genie">
-<meta property="og:description" content="How Bite Genie: Nutrition Scan and Wish Genie: Health Export work together: Bite Genie writes nutrition to the Health app, and Wish Genie reads it from there and sends it to your cloud or REST API, or turns it into an AI summary.">
+<meta property="og:description" content="How Bite Genie: Nutrition Scan and Wish Genie: Health Export work together: Bite Genie writes nutrition to the Health app, and Wish Genie reads it from there and sends it to your cloud or your own server, or turns it into an AI summary.">
 <meta property="og:url" content="https://wishgenieapp.com/family/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://wishgenieapp.com/assets/og/wish-genie-en-v2.jpg">
@@ -40,7 +40,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/bg/clouds-tall.webp"><img src="../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>How the Genie apps work together</h1>
-<p class="meta">Bite Genie: Nutrition Scan 1.1 and Wish Genie: Health Export 3.0 · Updated December 7, 2026</p>
+<p class="meta">Bite Genie: Nutrition Scan 1.1 and Wish Genie: Health Export 3.1 · Updated TODO-RELEASE</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -56,14 +56,14 @@
 </ul>
 </details></nav>
 <article class="prose">
-<p>Bite Genie writes the nutrition numbers from a package label into the Health app. Wish Genie reads them from the Health app and sends them where you choose: your cloud, your own REST API, an AI summary for an AI assistant app, or a question to an AI model inside the app. The two apps never send anything to each other; the Health app sits in the middle. Neither has a server of its own.</p>
+<p>Bite Genie writes the nutrition numbers from a package label into the Health app. Wish Genie reads them from the Health app and sends them where you choose: your cloud, your own server, an AI summary for an AI assistant app, or a question to an AI model inside the app. The two apps never send anything to each other; the Health app sits in the middle. Neither has a server of its own.</p>
 
 <h2 id="path">1. The path your data takes</h2>
 <ol class="flow">
 <li><img src="../assets/bite-genie/icon.svg" width="44" height="44" alt=""><div><b>Bite Genie: Nutrition Scan</b><span>You photograph a nutrition label, check the numbers and choose how many servings you ate. It writes them to the Health app.</span></div></li>
 <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 32s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="currentColor"/></svg><div><b>The Health app</b><span>The nutrition is stored here, on your iPhone, together with everything else Health knows.</span></div></li>
 <li><img src="../assets/icon.svg" width="44" height="44" alt=""><div><b>Wish Genie: Health Export</b><span>Reads it from Health and follows the tasks you set up, on a schedule or when you ask.</span></div></li>
-<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 10l3.4 8.6L34 22l-8.6 3.4L22 34l-3.4-8.6L10 22l8.6-3.4z" fill="currentColor"/></svg><div><b>Where you send it</b><span>iCloud Drive, Dropbox, Google Drive, OneDrive or your own REST API. Or an AI summary file for an AI assistant app to read, or "Ask AI" inside Wish Genie.</span></div></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 10l3.4 8.6L34 22l-8.6 3.4L22 34l-3.4-8.6L10 22l8.6-3.4z" fill="currentColor"/></svg><div><b>Where you send it</b><span>iCloud Drive, Dropbox, Google Drive, OneDrive, or your own REST API, WebDAV or MQTT server. Or an AI summary file for an AI assistant app to read, or "Ask AI" inside Wish Genie.</span></div></li>
 </ol>
 <p>Each app works on its own. You can use Bite Genie without Wish Genie (your entries stay in the Health app), and Wish Genie without Bite Genie (it exports whatever the Health app has).</p>
 
@@ -98,7 +98,7 @@
 <p>Wish Genie shows each kind of Health data in a list the first time you tap "Allow Health access", and nutrition is in that list. Turn on the nutrition items you want. If you already use Wish Genie and skipped them, tap "More Health data can be read" on the home screen if you see it, or open the iPhone Settings app › Privacy &amp; Security › Health › Wish Genie and turn them on there. Wish Genie only reads Health; it never writes to it.</p>
 
 <h3>Step 3: Add a destination</h3>
-<p>In Wish Genie, open "Manage destinations" and add where the files should go: iCloud Drive, Dropbox, Google Drive, OneDrive, your own REST API or an email address (sent from your own Outlook or Gmail account). For iCloud Drive and Dropbox you can also pick a folder you already have. See the <a href="../guide/#destinations">Wish Genie guide</a>.</p>
+<p>In Wish Genie, open "Manage destinations" and add where the files should go: iCloud Drive, Dropbox, Google Drive, OneDrive, your own REST API, WebDAV or MQTT server, or an email address (sent from your own Outlook or Gmail account). Home Assistant gets only the home screen's values, which don't include nutrition. For iCloud Drive and Dropbox you can also pick a folder you already have. See the <a href="../guide/#destinations">Wish Genie guide</a>.</p>
 
 <h3>Step 4: Give Genie a task that includes nutrition</h3>
 <p>Tap "Give Genie a task". When it asks which data, "Everyday basics" is only heart rate, steps and sleep (plus resting heart rate for "A summary for AI"), with no nutrition, so choose "Pick my own" and turn on the nutrition items, or choose "All data", which includes nutrition. Then choose where to send it and how often. Tasks need Premium.</p>

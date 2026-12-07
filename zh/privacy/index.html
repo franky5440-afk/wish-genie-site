@@ -36,7 +36,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../../assets/bg/clouds-tall.webp"><img src="../../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>隱私權政策</h1>
-<p class="meta">許願精靈 Wish Genie：健康匯出 · 最後更新：2026 年 12 月 7 日</p>
+<p class="meta">許願精靈 Wish Genie：健康匯出 · 最後更新：TODO-RELEASE</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -67,7 +67,7 @@
 <li id="routes"><strong>運動路線</strong>裡有位置（戶外運動的 GPS 軌跡）。只有在你於任務或匯出勾選「運動路線」時，App 才會要求這個權限；只從「健康」App 讀取，不使用定位服務。路線只會匯出成 GPX 檔，送到你選的目的地或你分享出去的檔案，永遠不會放進 AI 摘要或送給「問 AI」。路線地圖使用 Apple 的 MapKit 繪製。顯示地圖時，你的裝置會向 Apple 取得畫面範圍的地圖資料，Apple 如何處理請見 Apple 地圖與隱私權說明。許願精靈不會把你的路線或位置送給我們或任何其他人。</li>
 <li id="ecg"><strong>心電圖（ECG）</strong>只有在你於任務或匯出勾選「心電圖」時才會從「健康」App 讀取；如果你打開「含電壓波形」，也會讀取波形。心電圖只會送到你設定的目的地或你分享出去的檔案，不經過我們的伺服器，也永遠不會放進 AI 摘要或送給「問 AI」。</li>
 <li>iOS 27 起你可以選擇只分享最近的健康資料給 App。這時 App 會在你的 iPhone 上向「健康」查詢每個種類從哪天開始分享，只用來在摘要和匯出裡把更早的日子標成「not shared」。這個資訊只留在你的 iPhone。</li>
-<li>只有在你交代精靈一件事（匯出任務）或手動匯出時才會送出，而且只送到你選的目的地：你自己的 iCloud 雲碟、你連結的 Dropbox、Google 雲端硬碟或 OneDrive 帳號、你填的 REST API 網址、你填的 email 地址（用你自己的 Outlook 或 Gmail 帳號寄出）、你分享出去的檔案，或是在你使用「問 AI」時，送到 OpenRouter 和你選的模型提供者。這些目的地由你或你選的服務經營，適用它們自己的隱私條款。</li>
+<li>只有在你交代精靈一件事（匯出任務）或手動匯出時才會送出，而且只送到你選的目的地：你自己的 iCloud 雲碟、你連結的 Dropbox、Google 雲端硬碟或 OneDrive 帳號、你填的 REST API 網址、WebDAV 伺服器、Home Assistant 或 MQTT broker（後三種 3.1 起）、你填的 email 地址（用你自己的 Outlook 或 Gmail 帳號寄出）、你分享出去的檔案，或是在你使用「問 AI」時，送到 OpenRouter 和你選的模型提供者。這些目的地由你或你選的服務經營，適用它們自己的隱私條款。目的地在你的區域網路內時，App 使用 iOS 的「區域網路」權限只是為了連到你填的位址，不會掃描或收集其他裝置的資訊。</li>
 <li>我們不會收到、看到或儲存你的健康資料，也不會拿來做廣告、行銷或資料探勘。</li>
 </ul>
 
@@ -150,7 +150,7 @@
 <h2 id="what-stays-on-your-iphone">留在你 iPhone 上的東西</h2>
 <ul>
 <li><strong>設定</strong>（你交代的任務、目的地名稱與主機、匯出紀錄）：存在 App 的私有空間。跟其他 App 的資料一樣，可能會包含在你的 iPhone 備份裡。</li>
-<li><strong>機密</strong>（API 金鑰、機密 header、含密碼的網址，Dropbox、Google 雲端硬碟、OneDrive、Email（Outlook、Gmail）的登入資訊與帳號 email，以及 OpenRouter 的金鑰）：存在 iPhone 的鑰匙圈，只在這台裝置上可用，不會同步到 iCloud 鑰匙圈。</li>
+<li><strong>機密</strong>（API 金鑰、機密 header、含密碼的網址、WebDAV 與 MQTT 的密碼、Home Assistant 的存取權杖，Dropbox、Google 雲端硬碟、OneDrive、Email（Outlook、Gmail）的登入資訊與帳號 email，以及 OpenRouter 的金鑰）：存在 iPhone 的鑰匙圈，只在這台裝置上可用，不會同步到 iCloud 鑰匙圈。</li>
 <li><strong>小工具</strong>：為了讓小工具顯示，會存一份今天的摘要數值（例如今天的總步數、最新心率）；3.0 版起，也會存你放在「指標圖表」小工具上那些指標的每日數值，以及「任務狀態」小工具要用的任務名稱、狀態和時間（沒有健康數值）。這些檔案不會進備份。小工具放在鎖定畫面的話，不用解鎖就看得到上面的數字。</li>
 <li><strong>任務執行後通知</strong>（3.0 版起，你打開才會有）：由 App 在你的 iPhone 上發出的本機通知，內容是任務名稱和有沒有送出，沒有健康數值，不經過我們，也不經過任何推播伺服器。</li>
 <li><strong>設定檔</strong>（3.0 版起，你點「匯出設定」才會產生）：包含你的目的地和任務（含目的地名稱和網址），不含密碼、金鑰、機密標頭和登入資訊，只會到你存放或分享的地方。</li>

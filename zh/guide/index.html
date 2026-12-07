@@ -38,7 +38,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../../assets/bg/clouds-tall.webp"><img src="../../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>使用說明</h1>
-<p class="meta">許願精靈 Wish Genie：健康匯出 3.0 · iPhone（iOS 18 以上）· 2026 年 12 月 7 日更新</p>
+<p class="meta">許願精靈 Wish Genie：健康匯出 3.1 · iPhone（iOS 18 以上）· TODO-RELEASE 更新</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -79,7 +79,11 @@
 <li><strong>Google 雲端硬碟、OneDrive：</strong>點「連結帳號」登入。精靈會把檔案存在它自己的資料夾：OneDrive 是「應用程式 › Wish Genie」，Google 雲端硬碟是「Wish Genie」資料夾。它看不到你其他的檔案，也不能改存到別的資料夾（見<a href="../support/#own-folder">支援</a>）。OneDrive 只支援個人版 Microsoft 帳號，公司或學校帳號不行。</li>
 <li><strong>REST API：</strong>輸入網址、選「送出方式」，API 金鑰之類的放在「標頭」，並打開「機密」，值會存在 iPhone 的鑰匙圈。如果網址本身就含有 token，打開「網址含密碼」，整條網址會存在 iPhone 的鑰匙圈。http:// 只限你自己網路裡的位址（見<a href="../support/">支援</a>）。</li>
 <li id="email"><strong>Email（2.6 起；Gmail 2.9.1 起）：</strong>在「郵件服務」選 Outlook 或 Gmail（新增目的地時選，存檔後不能換；之後想用另一家，就再新增一個 Email 目的地）。點「連結帳號」，用你的 Outlook 帳號（個人 Microsoft 帳號，例如 Outlook.com、Hotmail）或 Gmail 帳號登入。Google 的同意頁最右邊如果有「傳送電子郵件」的方框，記得勾選，不然精靈沒辦法寄信、會請你重新連結；Google 沒顯示方框的話，就不用勾。在「寄到」填一個地址，例如你的 AI 助理的收件信箱，或點「寄給自己」帶入你自己的地址。存檔前精靈會先告訴你資料會寄給誰，按「我了解」才會存；之後改收件地址，也會再看一次。每次執行用你自己的地址寄一封信：AI 摘要等 Markdown 直接放在信件內文，JSON、CSV、GPX 當附件（運動路線一個運動一封）。一封信最多 3 MB，檔案超過的話這次任務會失敗、不會截掉一部分（請縮短資料範圍，或改用雲端目的地）。Email 沒有「另存一份最新版」。精靈只要求寄信的權限，讀不到你的信。Microsoft 或 Google 可能會寄信通知你帳號連結了新的 App，這是正常的。如果收件的服務只收你核准過的寄件地址，請把你的 Outlook 或 Gmail 地址加進去。Email 目的地要高級版。</li>
+<li id="webdav"><strong>WebDAV（3.1 起）：</strong>給 NAS 或其他 WebDAV 伺服器用。在「資料夾網址」填要存放檔案的資料夾網址，例如 https://nas.local:5006/webdav/Health，再填你在伺服器上用的「帳號（選填）」和「密碼」。每次匯出會存成那個資料夾裡的一個檔案。資料夾還不存在的話，精靈第一次送出時會自動建立（這時「測試連線」改成檢查它的上一層）；伺服器位址後面的第一層資料夾（例如 NAS 的共用資料夾）要先存在。請用 https://，憑證要是這支 iPhone 信任的；http:// 只能用在區域網路內的位址，這一版也不支援自簽憑證。WebDAV 目的地需要高級版。</li>
+<li id="home-assistant"><strong>Home Assistant（3.1 起）：</strong>送的不是檔案，而是首頁同一套「今天的數值」。填你的 Home Assistant「網址」（例如 http://homeassistant.local:8123）和「長期存取權杖」：在 Home Assistant 打開你的個人資料 › 安全性 › 長期存取權杖，用管理員帳號登入時建立（其他帳號的權杖不能建立感測器）。每一種資料會變成一個感測器，名稱是 sensor.&lt;前綴&gt;_&lt;資料&gt;，例如 sensor.wishgenie_heart_rate、sensor.wishgenie_step_count、sensor.wishgenie_sleep_analysis；打字時編輯畫面會即時顯示名稱。有好幾支 iPhone 時，改「實體名稱前綴」（只能用小寫英文字母、數字和 _）來分辨。送到 Home Assistant 的任務會寫成「每小時把今天的心率送到 Home Assistant」：不用選檔案內容和格式，也只能選首頁格子能放的資料。每個感測器都有單位和 state_class（步數這類加總的是 total_increasing，其他是 measurement）；心率這類量測值另外有 min、max 和 measured_at（最近一筆的時間，UTC）。睡眠是睡著的分鐘數，跟首頁一樣。今天還沒有數值時，感測器會顯示 unknown。Home Assistant 重開後，到下次送出前這些感測器會暫時不見，歷史紀錄還在。Home Assistant 目的地需要高級版。</li>
+<li id="mqtt"><strong>MQTT（3.1 起）：</strong>每次匯出會變成一則 JSON 訊息，送到你自己的 MQTT broker（例如 Mosquitto）。填 broker 的「主機」和「連接埠」（通常是 1883，用 TLS 時是 8883）、「主題（topic）」（例如 wishgenie/health，不能有 + 和 #）、「用戶端 ID」（連到 broker 的每台裝置都要用不同的 ID），broker 要帳密的話再填「帳號（選填）」和「密碼」。沒開「使用 TLS」只能連區域網路內的 broker；開了 TLS，broker 要用這支 iPhone 信任的憑證（這一版不支援自簽憑證）。訊息內容跟匯出 JSON 檔一樣，用 QoS 1 送出、不保留（retain），所以送到 MQTT 的任務一律用 JSON，運動路線（只有 GPX）也不能送到 MQTT。broker 有訊息大小上限（Mosquitto 2.1 起預設 2 MB），太大的訊息會被直接斷線，精靈會告訴你可能超過伺服器的上限。這時請改用每小時／每天彙總或 AI 摘要、少選一些資料，或拆成幾個任務。MQTT 目的地需要高級版。</li>
 </ul>
+<p id="test-connection">WebDAV、Home Assistant 和 MQTT 存檔前可以先點「測試連線」，檢查位址和密碼或權杖對不對（成功會顯示「連線成功，設定沒問題。」）。測試不會送出任何健康資料。精靈第一次連到區域網路裡的裝置時，iOS 會問要不要允許許願精靈尋找並連接區域網路上的裝置，請點「允許」。如果點了「不允許」，到「設定 › 隱私權與安全性 › 區域網路」打開許願精靈。密碼和權杖只存在這台 iPhone 的鑰匙圈，也不會放進設定檔（見<a href="#settings-backup">第 12 節</a>）。</p>
 <p>要中斷雲端或 Email 帳號，打開那個目的地點「中斷連結」。也可以到那個服務的帳號設定裡移除 Wish Genie 的存取權。Email 和 OneDrive 在 Microsoft 帳號裡是同一個權限，在那裡移除 Wish Genie 的話，OneDrive 也要重新連結。</p>
 
 <h2 id="give-genie-a-task">3. 交給精靈一件事</h2>
@@ -94,7 +98,7 @@
 <li><strong>狀態歷史：</strong>任務頁會列出這個任務最近 30 天的紀錄，最多 20 次，每一筆有時間和由什麼觸發。延後的（例如「延後：iPhone 鎖著」）是灰色加時鐘圖示；失敗的寫「沒送出去」和原因。全部的紀錄在「執行紀錄」（見<a href="#run-history">第 4 節</a>）。</li>
 <li><strong>重送最近的資料：</strong>原始資料或每小時／每天彙總的任務，送成功過之後，可以把最近 1 天、7 天或 30 天再送一次，接收端漏收時用。已經送過的資料會再送一次：原始資料請用 uuid 略過已經有的，彙總請用「資料種類＋開始時間」覆蓋。</li>
 <li><strong>現在執行：</strong>任務失敗時首頁會出現這個按鈕，按了馬上重試。</li>
-<li id="latest"><strong>另存一份最新版：</strong>內容是每小時／每天彙總或 AI 摘要、送到 iCloud 雲碟、Dropbox、Google 雲端硬碟或 OneDrive 的任務才有這個開關。每次送出後，精靈會用固定檔名 WishGenie-&lt;任務名稱&gt;-latest.md（或 .json、.csv）再存一份同樣的檔案，蓋掉上一次的，方便讓 AI 助理 App 或其他工具定時讀同一個檔（見<a href="#ai-schedule">第 8 節</a>）。開關下面會顯示實際檔名。不能當檔名的字元會換成 -，名稱最多 40 個字，兩個任務同名時會在後面加一段短 ID。改了任務名稱之後，下一次會用新檔名存，舊檔留著（精靈不會刪你雲端的檔案）。原始資料的任務沒有這個開關（每次只送新增的資料，不是整段期間），REST API 也沒有。最新版沒存成功時，主檔還是有送出，任務上會顯示紅色提醒（見<a href="../support/#latest">支援</a>）。</li>
+<li id="latest"><strong>另存一份最新版：</strong>內容是每小時／每天彙總或 AI 摘要、送到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive 或 WebDAV 的任務才有這個開關。每次送出後，精靈會用固定檔名 WishGenie-&lt;任務名稱&gt;-latest.md（或 .json、.csv）再存一份同樣的檔案，蓋掉上一次的，方便讓 AI 助理 App 或其他工具定時讀同一個檔（見<a href="#ai-schedule">第 8 節</a>）。開關下面會顯示實際檔名。不能當檔名的字元會換成 -，名稱最多 40 個字，兩個任務同名時會在後面加一段短 ID。改了任務名稱之後，下一次會用新檔名存，舊檔留著（精靈不會刪你雲端的檔案）。原始資料的任務沒有這個開關（每次只送新增的資料，不是整段期間），REST API、Home Assistant 和 MQTT 也沒有。最新版沒存成功時，主檔還是有送出，任務上會顯示紅色提醒（見<a href="../support/#latest">支援</a>）。</li>
 </ul>
 
 <h2 id="when-automatic-exports-run">4. 自動匯出什麼時候跑</h2>
@@ -254,12 +258,12 @@ It is not suited for diagnosis or treatment advice; anything concerning is for a
 <li><strong>免費：</strong>主畫面和鎖定畫面小工具、統計圖表、運動紀錄、執行紀錄、診斷資訊、設定備份。</li>
 <li><strong>7 天免費試用：</strong>在方案頁點「免費試用 7 天」。按了才開始，也不會自動轉成付費訂閱。</li>
 <li><strong>基本版</strong>（一次買斷）：手動匯出（包含每小時／每天彙總、AI 摘要和運動路線 GPX）、捷徑、問 AI（用你自己的 OpenRouter 帳號）。</li>
-<li><strong>高級版</strong>（終身買斷或年訂閱）：自動匯出（任何檔案內容，包含 AI 摘要和運動路線）到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、你的 REST API 或 Email（Outlook 或 Gmail）、任務執行後通知，加上基本版全部功能。</li>
+<li><strong>高級版</strong>（終身買斷或年訂閱）：自動匯出（任何檔案內容，包含 AI 摘要和運動路線）到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、你的 REST API、Email（Outlook 或 Gmail）、WebDAV 或 MQTT，把今天的數值送到 Home Assistant，任務執行後通知，加上基本版全部功能。</li>
 </ul>
 <p>價格以方案畫面和 App Store 頁面顯示的為準（依你所在地區的幣別）。在別的裝置買過或重新安裝了？到「設定」點「恢復購買」。</p>
 
 <h2 id="privacy">14. 隱私</h2>
-<p>我們不收集你的健康資料，它直接從 iPhone 送到你設定的目的地（Email 是從你自己的 Outlook 或 Gmail 帳號寄到你填的地址）。雲端登入資訊、機密標頭和含密碼的網址都存在這台 iPhone 的鑰匙圈。只有在你使用「問 AI」時，資料才會送到 AI 服務：摘要和你的問題會從 iPhone 送到 OpenRouter，以及你選的模型背後的公司；打開「回答附上出處」時，AI 寫的搜尋字詞也會送到 Exa。AI 摘要檔只會送到你分享或設定的地方，經期追蹤、健康通知和心電圖也永遠不會放進 AI 摘要或送給「問 AI」。運動路線裡有位置：只有你勾選運動路線時，許願精靈才會從「健康」讀取它，不使用定位服務，也只送到你匯出的地方，永遠不會放進 AI 摘要或「問 AI」。路線地圖使用 Apple 的 MapKit 繪製。顯示地圖時，你的裝置會向 Apple 取得畫面範圍的地圖資料，Apple 如何處理請見 Apple 地圖與隱私權說明。許願精靈不會把你的路線或位置送給我們或任何其他人。執行紀錄只存在你的 iPhone 上。診斷資訊檔不含健康數值、任務名稱、網址或 Email，只有你自己分享給我們，我們才會拿到。詳細內容見<a href="../privacy/">隱私權政策</a>。</p>
+<p>我們不收集你的健康資料，它直接從 iPhone 送到你設定的目的地（Email 是從你自己的 Outlook 或 Gmail 帳號寄到你填的地址）。雲端登入資訊、機密標頭、含密碼的網址、WebDAV 和 MQTT 的密碼，以及 Home Assistant 的權杖，都存在這台 iPhone 的鑰匙圈。只有在你使用「問 AI」時，資料才會送到 AI 服務：摘要和你的問題會從 iPhone 送到 OpenRouter，以及你選的模型背後的公司；打開「回答附上出處」時，AI 寫的搜尋字詞也會送到 Exa。AI 摘要檔只會送到你分享或設定的地方，經期追蹤、健康通知和心電圖也永遠不會放進 AI 摘要或送給「問 AI」。運動路線裡有位置：只有你勾選運動路線時，許願精靈才會從「健康」讀取它，不使用定位服務，也只送到你匯出的地方，永遠不會放進 AI 摘要或「問 AI」。路線地圖使用 Apple 的 MapKit 繪製。顯示地圖時，你的裝置會向 Apple 取得畫面範圍的地圖資料，Apple 如何處理請見 Apple 地圖與隱私權說明。許願精靈不會把你的路線或位置送給我們或任何其他人。執行紀錄只存在你的 iPhone 上。診斷資訊檔不含健康數值、任務名稱、網址或 Email，只有你自己分享給我們，我們才會拿到。詳細內容見<a href="../privacy/">隱私權政策</a>。</p>
 </article>
 </div>
 </main>

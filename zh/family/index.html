@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genie 家族怎麼連動 · 許願精靈</title>
-<meta name="description" content="營養精靈：營養掃描和許願精靈 Wish Genie：健康匯出怎麼連動：營養精靈把營養寫進健康 App，許願精靈從健康 App 讀出來，送到你的雲端或 REST API，或做成 AI 摘要。">
+<meta name="description" content="營養精靈：營養掃描和許願精靈 Wish Genie：健康匯出怎麼連動：營養精靈把營養寫進健康 App，許願精靈從健康 App 讀出來，送到你的雲端或你自己的伺服器，或做成 AI 摘要。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="許願精靈 Wish Genie">
 <meta property="og:title" content="Genie 家族怎麼連動 · 許願精靈">
-<meta property="og:description" content="營養精靈：營養掃描和許願精靈 Wish Genie：健康匯出怎麼連動：營養精靈把營養寫進健康 App，許願精靈從健康 App 讀出來，送到你的雲端或 REST API，或做成 AI 摘要。">
+<meta property="og:description" content="營養精靈：營養掃描和許願精靈 Wish Genie：健康匯出怎麼連動：營養精靈把營養寫進健康 App，許願精靈從健康 App 讀出來，送到你的雲端或你自己的伺服器，或做成 AI 摘要。">
 <meta property="og:url" content="https://wishgenieapp.com/zh/family/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://wishgenieapp.com/assets/og/wish-genie-zh-v2.jpg">
@@ -40,7 +40,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../../assets/bg/clouds-tall.webp"><img src="../../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>Genie 家族怎麼連動</h1>
-<p class="meta">營養精靈：營養掃描 1.1 和許願精靈 Wish Genie：健康匯出 3.0 · 2026 年 12 月 7 日更新</p>
+<p class="meta">營養精靈：營養掃描 1.1 和許願精靈 Wish Genie：健康匯出 3.1 · TODO-RELEASE 更新</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -56,14 +56,14 @@
 </ul>
 </details></nav>
 <article class="prose">
-<p>營養精靈把包裝標示上的營養數字寫進健康 App；許願精靈從健康 App 讀出來，送到你指定的地方：你的雲端、你自己的 REST API、給 AI 助理 App 讀的 AI 摘要，或是在 App 裡直接問 AI 模型。兩支 App 不會直接傳資料給對方，中間隔著健康 App。兩支都沒有自己的伺服器。</p>
+<p>營養精靈把包裝標示上的營養數字寫進健康 App；許願精靈從健康 App 讀出來，送到你指定的地方：你的雲端、你自己的伺服器、給 AI 助理 App 讀的 AI 摘要，或是在 App 裡直接問 AI 模型。兩支 App 不會直接傳資料給對方，中間隔著健康 App。兩支都沒有自己的伺服器。</p>
 
 <h2 id="path">1. 資料走的路</h2>
 <ol class="flow">
 <li><img src="../../assets/bite-genie/icon.svg" width="44" height="44" alt=""><div><b>營養精靈：營養掃描</b><span>你拍營養標示、對一下數字、選吃了幾份，它把數字寫進健康 App。</span></div></li>
 <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 32s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="currentColor"/></svg><div><b>健康 App</b><span>營養存在你的 iPhone 上這裡，和健康 App 裡其他資料放在一起。</span></div></li>
 <li><img src="../../assets/icon.svg" width="44" height="44" alt=""><div><b>許願精靈 Wish Genie：健康匯出</b><span>從健康 App 讀出來，照你設定的任務定時送出，或在你按下去時送出。</span></div></li>
-<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 10l3.4 8.6L34 22l-8.6 3.4L22 34l-3.4-8.6L10 22l8.6-3.4z" fill="currentColor"/></svg><div><b>你指定的地方</b><span>iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive 或你自己的 REST API；也可以是給 AI 助理 App 讀的 AI 摘要檔，或在許願精靈裡「問 AI」。</span></div></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="currentColor" fill-opacity=".14"/><path d="M22 10l3.4 8.6L34 22l-8.6 3.4L22 34l-3.4-8.6L10 22l8.6-3.4z" fill="currentColor"/></svg><div><b>你指定的地方</b><span>iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive，或你自己的 REST API、WebDAV、MQTT 伺服器；也可以是給 AI 助理 App 讀的 AI 摘要檔，或在許願精靈裡「問 AI」。</span></div></li>
 </ol>
 <p>兩支 App 各自都能單獨用。只用營養精靈也行（紀錄留在健康 App）；只用許願精靈也行（健康 App 裡有什麼就匯出什麼）。</p>
 
@@ -98,7 +98,7 @@
 <p>第一次點「允許讀取健康資料」時，許願精靈會逐項列出健康資料，營養就在那份清單裡，把你要的營養項目打開。如果你早就在用許願精靈、當時沒打開，首頁有「有新的健康資料可以讀取」的話點它；也可以到 iPhone 的「設定」App › 隱私權與安全性 › 健康 › 許願精靈，在那裡打開。許願精靈只讀取健康 App 的資料，從不寫入。</p>
 
 <h3>第 3 步：新增目的地</h3>
-<p>在許願精靈裡打開「管理目的地」，新增檔案要送去的地方：iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、你自己的 REST API，或一個 email 地址（用你自己的 Outlook 或 Gmail 帳號寄出）。iCloud 雲碟和 Dropbox 也可以選你已經有的資料夾。見<a href="../guide/#destinations">許願精靈使用說明</a>。</p>
+<p>在許願精靈裡打開「管理目的地」，新增檔案要送去的地方：iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、你自己的 REST API、WebDAV、MQTT 伺服器，或一個 email 地址（用你自己的 Outlook 或 Gmail 帳號寄出）。Home Assistant 只收首頁的數值，裡面沒有營養。iCloud 雲碟和 Dropbox 也可以選你已經有的資料夾。見<a href="../guide/#destinations">許願精靈使用說明</a>。</p>
 
 <h3>第 4 步：交給精靈一件含營養的事</h3>
 <p>點「交給精靈一件事」。問到要帶哪些資料時，「日常基本」只有心率、步數和睡眠（用途選「給 AI 看的摘要」時多帶靜止心率），不含營養，所以請選「自己挑」，再把營養項目打開；或選「全部資料」，它包含營養。接著選送到哪裡、多久送一次。任務需要高級版。</p>
