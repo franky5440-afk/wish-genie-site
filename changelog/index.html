@@ -82,6 +82,7 @@
 <li>A heart rate note explains that workout days usually raise the daily average.</li>
 <li>The summary says which days are missing and why, and that today is not included.</li>
 <li>"A summary for AI" tasks now include resting heart rate in Everyday basics.</li>
+<li>For programs that read the files: AI summary JSON is now schemaVersion 3. Each day of averaged kinds adds "count" (readings that day); existing keys are unchanged.</li>
 </ul>
 
 <h2 id="v2-7">Version 2.7</h2>
@@ -190,7 +191,7 @@
 <li>New "Resend recent data": send the last day, 7 days or 30 days again when the receiving end missed something.</li>
 <li>"Select all" when choosing data.</li>
 <li>AI summaries in Markdown start with a short note for your AI assistant: look at trends, don't diagnose, suggest a doctor if something looks concerning. You can turn it off.</li>
-<li>AI summary JSON now has each day's lowest and highest value for heart rate and other averaged data.</li>
+<li>AI summary JSON now has each day's lowest and highest value for heart rate and other averaged data (schemaVersion 2).</li>
 </ul>
 
 <h2 id="v1-4">Version 1.4</h2>

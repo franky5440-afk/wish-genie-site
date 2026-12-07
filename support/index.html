@@ -58,6 +58,7 @@
 <li><a href="#new-format">Why does a new AI summary task start as Markdown?</a></li>
 <li><a href="#why-do-hourly-or-daily-files">Why do hourly or daily files repeat values I already received?</a></li>
 <li><a href="#what-does-my-server-receive">What does my server receive?</a></li>
+<li><a href="#json-format-changes">Will a format change break my program?</a></li>
 <li><a href="#local-network">Can I send to a server on my home network?</a></li>
 <li><a href="#how-does-the-free-trial-work">How does the free trial work?</a></li>
 <li><a href="#i-bought-a-plan-but-it">I bought a plan but it isn't unlocked</a></li>
@@ -213,6 +214,9 @@
 
 <h3 id="what-does-my-server-receive">What does my server receive?</h3>
 <p>A POST request (HTTPS, or http on your home network) with a JSON, CSV or Markdown body, depending on what goes in the file and the format you picked. Each sample has a unique ID, so your server can safely ignore duplicates. Sleep is sent one row per segment with its stage: deep, rem, core, awake, inBed, or unspecified (asleep, but no stage was recorded). Workouts are one row per workout; in JSON the details are in a "workout" object, and a CSV file has six columns workout_activity, workout_distance_m, workout_energy_kcal, workout_avg_hr, workout_max_hr and workout_indoor (empty for other kinds of data), followed by 14 columns for the kinds added in 1.7 (category, cycle_start, mood_ and rings_ columns; see the <a href="../guide/#data">user guide</a>). They come after the earlier columns, which haven't changed, so a server that reads columns by name keeps working.</p>
+
+<h3 id="json-format-changes">Will a format change break my program?</h3>
+<p>Not if it reads keys by name and ignores keys it doesn't know. Every JSON file has a "schemaVersion"; within one version keys are only added, and when the number goes up the changelog says what was added and whether any existing key changed (so far, 2 and 3 only added keys). If your program only accepts versions it knows, check the changelog when you see a new number. See "JSON format versions" in the <a href="../guide/#data">guide</a>.</p>
 
 <h3 id="local-network">Can I send to a server on my home network?</h3>
 <p>Yes. Besides HTTPS, the app accepts plain http:// for addresses on your own network: a name ending in .local (for example http://my-nas.local:8080), a private IP address (10.x.x.x, 172.16–31.x.x or 192.168.x.x), or localhost. Any other address needs HTTPS. The first time, iOS asks whether Wish Genie may connect to devices on your local network; tap Allow. If that first export fails while the question is on screen, tap "Export now" again. You can change this later in iOS Settings › Privacy &amp; Security › Local Network.</p>
