@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>支援 · 許願精靈：健康匯出</title>
+<title>支援 · 許願精靈 Wish Genie：健康匯出</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="許願精靈 Wish Genie">
-<meta property="og:title" content="支援 · 許願精靈：健康匯出">
+<meta property="og:title" content="支援 · 許願精靈 Wish Genie：健康匯出">
 <meta property="og:url" content="https://wishgenieapp.com/zh/support/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://wishgenieapp.com/assets/og/wish-genie-zh.jpg">
@@ -194,7 +194,7 @@
 <p>可以，只要檔案在你的電腦上。許願精靈只負責把檔案放到你的雲端，AI agent 在你的電腦上讀，用的是你自己的帳號和方案。許願精靈不會登入這些服務，也碰不到你的 AI 帳號。</p>
 <ol>
 <li>在許願精靈交給精靈一件事：每天把 AI 摘要（Markdown）送到 iCloud 雲碟或 Dropbox，並打開「另存一份最新版」，記下開關下面顯示的檔名。</li>
-<li>讓檔案出現在電腦上。登入同一個 Apple 帳號的 Mac，檔案在 iCloud 雲碟 › Wish Genie；給終端機或 AI agent 用的路徑是 <code>~/Library/Mobile Documents/iCloud~com~titanhardwaresource~healthautogenie/Documents/</code>。Dropbox 要裝 Dropbox 電腦版。如果你選了自己的資料夾，就用那個資料夾。Google 雲端硬碟和 OneDrive 也可以，只要它們的電腦版把精靈的資料夾放在你的電腦上。iCloud 雲碟有開「最佳化 Mac 儲存空間」的話，在 Finder 對資料夾按右鍵選「保留已下載項目」，檔案才會一直在 Mac 上。</li>
+<li>讓檔案出現在電腦上。登入同一個 Apple 帳號的 Mac，檔案在 iCloud 雲碟 › Wish Genie。要給 AI agent 完整路徑的話，在 Finder 選取檔案，按住 Option 鍵再按右鍵，選「拷貝「…」作為路徑名稱」。Dropbox 要裝 Dropbox 電腦版。如果你選了自己的資料夾，就用那個資料夾。Google 雲端硬碟和 OneDrive 也可以，只要它們的電腦版把精靈的資料夾放在你的電腦上。iCloud 雲碟有開「最佳化 Mac 儲存空間」的話，在 Finder 對資料夾按右鍵選「保留已下載項目」，檔案才會一直在 Mac 上。</li>
 <li>讓電腦每天在任務送出時間一小時以上之後，不開對話視窗跑一次 AI agent（背景匯出確切什麼時候跑是 iOS 決定的）。每個工具都有一行指令的模式：<code>claude -p "…"</code>（Claude Code）、<code>codex exec "…"</code>（Codex）或 <code>agy -p "…"</code>（Antigravity CLI）。用電腦的排程啟動它，例如 Mac 的 launchd 或 cron、Windows 的工作排程器；排程裡的指令可能要寫完整路徑。</li>
 <li>指令裡寫上檔案路徑和你想要什麼，例如：「讀 &lt;路徑&gt;。比較最近 7 天跟前一段期間，告訴我哪些變化比較大。不要做診斷。」摘要開頭有檔案說明，也寫了涵蓋的期間，AI agent 看得出資料是不是最新的。</li>
 </ol>
