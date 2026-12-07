@@ -1,8 +1,11 @@
 # Wish Genie: Health Export
 
-> iPhone app (iOS 18 or later) that reads Apple Health (HealthKit) data and exports it as JSON or CSV to iCloud Drive, Dropbox, Google Drive, OneDrive (personal accounts) or the user's own REST API endpoint, on a schedule or on demand. Since 1.7 it reads more than 70 kinds of Health data plus workouts. Since 1.3 it can also export hourly or daily values and an AI summary (Markdown or JSON) for AI assistant apps. Since 1.6 the user can also ask an AI model about that summary inside the app ("Ask AI") through their own OpenRouter account; otherwise the app doesn't send data to any AI service. Since 1.7 a task can also keep a fixed-name latest copy of its file in the user's cloud, so the user's own AI tools can read it on a schedule. Since 2.0 it exports workout routes as GPX files (one per workout) and labels data that iOS 27 shares only for the last 30 days. Since 2.2 it exports ECG recordings and hypertension notifications. Since 2.6 it can also email exports from the user's own Outlook account (since 2.9.1 also Gmail) to an address they enter (for example an AI assistant's inbox). Since 3.0 it keeps a local run history and can build a diagnostics text file (no health values) that the user can send to the developer themselves. No account, no developer servers: data goes from the iPhone straight to the destination. Chinese name: 許願精靈 Wish Genie：健康匯出.
+> iPhone app (iOS 18 or later) that reads Apple Health (HealthKit) data (more than 70 kinds plus workouts, workout routes and ECG) and sends it as JSON, CSV, GPX or an AI summary to the user's own iCloud Drive, Dropbox, Google Drive, OneDrive, REST API or email, on a schedule or on demand. No account and no developer servers: data goes from the iPhone straight to the destination the user chose, and the app sends nothing to AI services except the optional in-app "Ask AI", which uses the user's own OpenRouter account.
 
+- Chinese name: 許願精靈 Wish Genie：健康匯出.
 - App Store: https://apps.apple.com/app/id6830697434
+- Support: franky5440@hotmail.com (for example, to send the diagnostics file from Settings › About, available since 3.0).
+- Privacy in short: no sign-up and no developer servers; sign-ins, keys and passwords are kept in the iPhone Keychain; Ask AI conversation history is stored only on the iPhone; the app never writes to Health. Details: [Privacy Policy](https://wishgenieapp.com/privacy/).
 - Last updated: 2026-12-07 (version 3.0). Requires iOS 18 or later. Prices are shown in the App Store in local currency.
 - Data types (1.7, grouped as in the app):
   - Activity: steps, walking + running distance, flights climbed, active energy, resting energy, exercise minutes, stand minutes, move minutes, physical effort, swimming distance, swimming strokes, wheelchair distance, wheelchair pushes, time in daylight, stand hours, Activity rings.
@@ -19,7 +22,7 @@
   - Health Notifications (since 2.1): AFib History, heart rate / irregular rhythm / cardio fitness / walking steadiness / sleep apnea / noise / headphone notifications, Walking Steadiness, Breathing Disturbances; since 2.2 also hypertension notifications (iOS 26.2 or later). Only in raw exports; never in summaries or Ask AI (see New in 2.1 and 2.2).
   - ECG (since 2.2): ECG recordings from Apple Watch, one row each; optional voltage waveform in JSON. Only in raw exports; never in summaries or Ask AI (see New in 2.2).
   - Workouts: one row per session (see fields below). Workout routes (since 2.0): GPX only, one file per workout (see New in 2.0).
-- Not read as of 2.5: medications, GAD-7/PHQ-9 questionnaires, symptoms, and the other cycle tracking types (sexual activity, contraceptives, pregnancy, lactation, pregnancy and progesterone tests).
+- Not read as of 3.0: medications, GAD-7/PHQ-9 questionnaires, symptoms, and the other cycle tracking types (sexual activity, contraceptives, pregnancy, lactation, pregnancy and progesterone tests).
 - Units: fixed per type, for example count/min (heart rate), ms, mmHg (blood pressure), mg/dL (blood glucose), % as 0–100 (blood oxygen, body fat, walking asymmetry, double support), cm (height, waist, vertical oscillation), m, m/s, W, kcal, g, mg, mL, min, dBASPL (sound levels).
 - Fields per sample: type, start, end, value, unit, source, uuid (stage for sleep). Workouts: value is the duration in minutes; JSON adds a "workout" object (activity, distanceMeters, activeEnergyKcal, averageHeartRate, maxHeartRate, indoor; statistics are left out when not recorded); CSV always ends with six columns workout_activity, workout_distance_m, workout_energy_kcal, workout_avg_hr, workout_max_hr, workout_indoor (empty for other types; added in 1.4, the earlier columns are unchanged). Activity names are HealthKit's, such as running or traditionalStrengthTraining. Each export sends only data new since the last successful run.
 - 1.7 types: stand hours = one row per hour, value 1 (stood) or 0 (idle), category stood/idle; mindful minutes = one row per session, value in minutes; State of Mind = one row per entry, value = valence from -1 (very unpleasant) to +1 (very pleasant), JSON "stateOfMind" object (kind momentaryEmotion or dailyMood, valence, classification such as slightlyPleasant, labels, associations); Activity rings = one row per day, value = rings closed (0-3), JSON "rings" object (moveKcal, moveGoalKcal, exerciseMinutes, exerciseGoalMinutes, standHours, standGoalHours, paused); cycle tracking = one row per entry, value in minutes, JSON "category" object (value: menstrual flow unspecified/light/medium/heavy/none, ovulation test negative/luteinizingHormoneSurge/estrogenSurge/indeterminate, cervical mucus dry/sticky/creamy/watery/eggWhite; cycleStart for menstruation when recorded). Raw CSV appends 14 columns after the workout columns: category, cycle_start, mood_kind, mood_valence, mood_classification, mood_labels, mood_associations (labels and associations separated by ";"), rings_move_kcal, rings_move_goal_kcal, rings_exercise_min, rings_exercise_goal_min, rings_stand_h, rings_stand_goal_h, rings_paused (28 columns total); hourly/daily CSV appends the 7 rings_ columns (23 columns total). Earlier columns are unchanged.
@@ -56,14 +59,6 @@
 - [What's New](https://wishgenieapp.com/changelog/): what changed in each version, newest first
 - [How the Genie apps work together](https://wishgenieapp.com/family/): using Bite Genie (nutrition labels → Health) with Wish Genie (Health → exports and AI summaries); which nutrition carries over
 
-## 中文
-
-- [使用說明](https://wishgenieapp.com/zh/guide/)
-- [支援與常見問題](https://wishgenieapp.com/zh/support/)
-- [隱私權政策](https://wishgenieapp.com/zh/privacy/)
-- [更新紀錄](https://wishgenieapp.com/zh/changelog/)
-- [Genie 家族怎麼連動](https://wishgenieapp.com/zh/family/)
-
 ## Bite Genie: Nutrition Scan（營養精靈：營養掃描）— sister app
 
 - App Store (Taiwan only for now): https://apps.apple.com/tw/app/id6840370299 — version 1.1 (released December 2, 2026; 1.0 in November 2026). iPhone only, iOS 26 or later.
@@ -85,3 +80,11 @@
 - Source: in every-reading files, the "source" field is the device name, or the app name when there is no device. Wish Genie does not filter by app, so the file contains all nutrition in Apple Health, including entries written by other apps. Hourly/daily values and AI summaries have no source field and add up all nutrition in Health.
 - Setup: in Bite Genie allow writing to Health (writing needs its 7-day trial or one-time purchase); in Wish Genie allow reading nutrition (first Health permission list, "More Health data can be read" on the home screen, or iPhone Settings › Privacy & Security › Health › Wish Genie); add a destination; give Genie a task whose data includes nutrition ("Everyday basics" is only heart rate, steps and sleep, plus resting heart rate for "A summary for AI", with no nutrition; use "Pick my own" or "All data"). Tasks need Premium; manual export and Ask AI need Basic or Premium.
 - Timing: an AI summary covers complete days (today is not included), so a meal logged today appears in tomorrow's summary. Health data cannot be read while the iPhone is locked. Bite Genie is on the Taiwan App Store only (https://apps.apple.com/tw/app/id6840370299); Wish Genie: https://apps.apple.com/app/id6830697434.
+
+## Optional
+
+- [使用說明（繁體中文）](https://wishgenieapp.com/zh/guide/): Chinese version of the user guide
+- [支援與常見問題（繁體中文）](https://wishgenieapp.com/zh/support/): Chinese version of Support and FAQ
+- [隱私權政策（繁體中文）](https://wishgenieapp.com/zh/privacy/): Chinese version of the Privacy Policy
+- [更新紀錄（繁體中文）](https://wishgenieapp.com/zh/changelog/): Chinese version of What's New
+- [Genie 家族怎麼連動（繁體中文）](https://wishgenieapp.com/zh/family/): Chinese version of How the Genie apps work together

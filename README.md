@@ -25,3 +25,5 @@ home page, user guide, support and privacy policy, in English and Traditional Ch
 
 分享縮圖（2026-12-07 起）：Wish Genie 的中英 12 頁都有 og／twitter meta，圖在 `assets/og/wish-genie-en-v2.jpg`、`wish-genie-zh-v2.jpg`（1200×630；沒有這組 meta 時 iMessage 會隨便抓 hero 背景圖）。新增 Wish Genie 頁面要照抄同一組 meta（`og:url` 換成該頁網址）；首頁截圖或標語改了就重出這兩張圖。
 **排版規則（2026-12-07 v2）**：iMessage 顯示整張寬圖，LINE 只取正中間的正方形（x 285–915）縮成很小的圖 ⇒ 圖示、名稱、標語一律放在正中間 600px 寬內，兩側只放裝飾（手機截圖）。重出圖要換檔名（v3…）並改 12 頁的 `og:image`：LINE、iMessage 會照網址快取舊圖。
+
+`llms.txt` 的結構（2026-12-07，照 llmstxt.org）：開頭 `>` 摘要只寫 2～3 句（是什麼、送到哪、不經手資料），版本歷史不要塞進去；客服信箱、隱私重點放摘要下面的條目。各版的「New in x.y」**留在 llms.txt、不搬去更新紀錄頁**：很多 AI 只抓 llms.txt 這一個網址，更新紀錄頁又只放 App Store「新功能」原文，搬走就查不到 CSV 欄位、錯誤訊息這些細節。中文頁連結放最後的 `## Optional`（規格裡「篇幅不夠時可略過」的段落；中文頁是英文頁的翻譯）。不另做 `llms-full.txt`（llms.txt 本身就是完整版，兩份要每版同步容易過期）。`robots.txt` 全部允許＋指向 `sitemap.xml`；OpenRouter 回呼頁靠自己的 `noindex` 不被收錄。
