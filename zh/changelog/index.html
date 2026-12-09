@@ -44,6 +44,7 @@
 <div class="wrap doc-grid">
 <nav class="toc" aria-label="本頁內容"><details open><summary>本頁內容</summary>
 <ul>
+<li><a href="#v3-2-1">版本 3.2.1</a></li>
 <li><a href="#v3-2">版本 3.2</a></li>
 <li><a href="#v3-1">版本 3.1</a></li>
 <li><a href="#v3-0">版本 3.0</a></li>
@@ -71,6 +72,18 @@
 </ul>
 </details></nav>
 <article class="prose">
+<h2 id="v3-2-1">版本 3.2.1</h2>
+<p class="meta"><time datetime="TODO-RELEASE">TODO-RELEASE</time></p>
+<ul>
+<li>執行紀錄、任務的狀態歷史和「任務狀態」小工具，不再出現「延後：這個任務正在跑」。這只會在兩個觸發同時叫同一個任務時出現，任務本身照樣有送出。</li>
+<li>在既有任務新加的資料種類，從上一次送出的時間附近開始送，不會從任務建立那天一路補到現在。</li>
+<li>修正：健康資料裡有無效數值時，整份匯出會失敗、任務卡住。</li>
+<li>修正：Google 雲端硬碟偶爾會多建一個「Wish Genie」資料夾。</li>
+<li>修正：換時區（例如出國）後，日期和排程時間現在會跟著新時區。</li>
+<li>修正：鎖定畫面隱藏小工具內容時，「指標圖表」小工具仍會畫出圖形。</li>
+<li>購買：iOS 收回背景時間時，不會再把已付費的方案誤判成「需要升級」；方案頁讀不到價格時會顯示重試按鈕；買了方案或開始試用後，原本在等方案的任務會馬上補送。</li>
+</ul>
+
 <h2 id="v3-2">版本 3.2</h2>
 <p class="meta"><time datetime="2026-12-09">2026 年 12 月 9 日</time></p>
 <ul>
