@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>許願精靈 Wish Genie：健康匯出</title>
-<meta name="description" content="iPhone App，把 Apple「健康」資料（80 多種，還有體能訓練）用 JSON 或 CSV 匯出到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、Email，或你自己的伺服器（REST API、WebDAV、Home Assistant、MQTT）。不用帳號，沒有伺服器。">
+<meta name="description" content="iPhone App，把 Apple「健康」資料（80 多種，還有體能訓練）存成 JSON 或 CSV 檔，放進你自己的 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive，或送到 Email、你自己的伺服器（REST API、WebDAV、Home Assistant、MQTT）。哪家 AI 都能用。不用帳號，沒有伺服器。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="許願精靈 Wish Genie">
 <meta property="og:title" content="許願精靈 Wish Genie：健康匯出">
-<meta property="og:description" content="iPhone App，把 Apple「健康」資料（80 多種，還有體能訓練）用 JSON 或 CSV 匯出到 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive、Email，或你自己的伺服器（REST API、WebDAV、Home Assistant、MQTT）。不用帳號，沒有伺服器。">
+<meta property="og:description" content="iPhone App，把 Apple「健康」資料（80 多種，還有體能訓練）存成 JSON 或 CSV 檔，放進你自己的 iCloud 雲碟、Dropbox、Google 雲端硬碟、OneDrive，或送到 Email、你自己的伺服器（REST API、WebDAV、Home Assistant、MQTT）。哪家 AI 都能用。不用帳號，沒有伺服器。">
 <meta property="og:url" content="https://wishgenieapp.com/zh/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://wishgenieapp.com/assets/og/wish-genie-zh-v2.jpg">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#17100C" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../style.css?v=20261201">
+<link rel="stylesheet" href="../style.css?v=20261210">
 <script src="../site.js"></script>
 </head>
 <body>
@@ -40,8 +40,8 @@
 <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="hero-copy">
 <a class="news-pill" href="bite-genie/"><img src="../assets/bite-genie/icon.svg" width="22" height="22" alt=""><span><b>Genie 家族新成員：</b>營養精靈，拍營養標示記進健康 App</span></a>
-<h1><span>你的健康資料，</span><img class="h1-icon" src="../assets/icon.svg" width="80" height="80" alt=""> <span>只送到你指定的地方</span></h1>
-<p class="lede">許願精靈 Wish Genie：健康匯出是一款 iPhone App，從「健康」App 讀取資料，送到你指定的地方。不用註冊帳號，你的資料也不會經過我們的伺服器，因為我們根本沒有架伺服器。</p>
+<h1><span>你的健康資料，</span><img class="h1-icon" src="../assets/icon.svg" width="80" height="80" alt=""> <span>留在你自己手上</span></h1>
+<p class="lede">許願精靈 Wish Genie：健康匯出是一款 iPhone App，把「健康」App 的資料存成你自己的檔案、放在你自己的雲端：給任何 AI 看、送到自己的伺服器，或單純留著。不用註冊帳號，你的資料也不會經過我們的伺服器，因為我們根本沒有架伺服器。</p>
 <p class="cta-row"><a class="btn btn-clay" href="https://apps.apple.com/tw/app/id6830697434"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>到 App Store 下載</a><a class="btn btn-pearl" href="guide/">使用說明</a></p>
 </div>
 <div class="hero-phone"><div class="phone"><img src="../assets/app/zh-dashboard.webp" width="600" height="1304" alt="許願精靈首頁：心率、步數與睡眠"></div></div>
@@ -62,12 +62,12 @@
 <picture class="sky-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/bg/clouds-tall.webp"><img src="../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" loading="lazy" decoding="async"></picture>
 <div class="wrap sky-grid">
 <div>
-<p class="eyebrow">每小時／每天彙總與 AI 摘要</p>
-<h2>AI 助理 App 好讀的摘要</h2>
+<p class="eyebrow">哪家 AI 都行，不用也行</p>
+<h2>哪家 AI 都能用，不綁任何一家</h2>
 <ul class="stack">
-<li class="row" style="--d:0"><span class="tick" aria-hidden="true"></span><div><h3>每小時或每天的彙總</h3><p>精靈能把資料做成每小時或每天的彙總。</p></div></li>
-<li class="row" style="--d:1"><span class="tick" aria-hidden="true"></span><div><h3>最近 7、30、90 天</h3><p>做成摘要分享給 AI 助理 App，或在 App 裡用你自己的 OpenRouter 帳號問 AI 模型。</p></div></li>
-<li class="row" style="--d:2"><span class="tick" aria-hidden="true"></span><div><h3>固定檔名的最新版</h3><p>任務也能用固定檔名另存一份最新版，讓你自己的 AI 工具定時讀取。</p></div></li>
+<li class="row" style="--d:0"><span class="tick" aria-hidden="true"></span><div><h3>一份檔案，哪家 AI 都能讀</h3><p>把最近 7、30、90 天的摘要分享給任何 AI 助理 App，或在 App 裡用你自己的 OpenRouter 帳號問 AI 模型。隨時換 AI，檔案都還在。</p></div></li>
+<li class="row" style="--d:1"><span class="tick" aria-hidden="true"></span><div><h3>讓你的 AI 自己來讀</h3><p>任務能用固定檔名另存一份最新版，讓你自己的 AI 工具定時讀取。</p></div></li>
+<li class="row" style="--d:2"><span class="tick" aria-hidden="true"></span><div><h3>一份留得住的紀錄</h3><p>每一筆原始資料，或每小時、每天的彙總，存在你自己的雲端，想留多久就留多久，要刪也是你自己刪。</p></div></li>
 </ul>
 </div>
 <div class="phone" data-reveal><img src="../assets/app/zh-wishes.webp" width="600" height="1304" alt="許願精靈的任務清單與每個任務的最近結果" loading="lazy" decoding="async"></div>
@@ -77,10 +77,11 @@
 <section class="promise">
 <div class="wrap">
 <h2>不用帳號，<br><em>沒有伺服器。</em></h2>
-<ul class="facts">
+<ul class="facts facts-4">
 <li data-reveal style="--d:0">我們不收集你的健康資料。</li>
 <li data-reveal style="--d:1">你的資料不會經過我們的伺服器，因為我們根本沒有架伺服器。</li>
 <li data-reveal style="--d:2">精靈只讀取「健康」的資料，從不寫入。</li>
+<li data-reveal style="--d:3">你沒送出去，就沒有任何 AI 公司拿得到你的資料。</li>
 </ul>
 <p class="cta-row"><a class="btn btn-clay" href="https://apps.apple.com/tw/app/id6830697434"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>到 App Store 下載</a></p>
 <ul class="doors">

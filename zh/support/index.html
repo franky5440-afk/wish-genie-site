@@ -56,6 +56,7 @@
 <li><a href="#diagnostics">診斷資訊檔裡有什麼？怎麼傳給你們？</a></li>
 <li><a href="#settings-backup">怎麼把任務和目的地搬到新 iPhone？</a></li>
 <li><a href="#widgets">有哪些小工具？</a></li>
+<li><a href="#ai-connects-directly">我的 AI App 已經能直接連「健康」App 了，還需要許願精靈嗎？</a></li>
 <li><a href="#ai">可以把健康資料給 ChatGPT、Claude 或 Gemini 分析嗎？</a></li>
 <li><a href="#ai-schedule">可以讓 ChatGPT、Claude 或 Gemini 每天自己讀我的匯出檔嗎？</a></li>
 <li><a href="#ai-agent-computer">可以讓電腦上的 AI agent（例如 Claude Code、Codex 或 Antigravity）每天讀我的匯出檔嗎？</a></li>
@@ -188,6 +189,17 @@
 
 <h3 id="widgets">有哪些小工具？</h3>
 <p>三種，全部免費。「今天」顯示首頁的三格（主畫面有小、中、大；3.0 起也能放鎖定畫面）。「任務狀態」（3.0 起）顯示一個任務有沒有照時間送出，以及上次成功和下次預計的時間，點一下會打開許願精靈補送。「指標圖表」（3.0 起）顯示一個指標最近 7 天或 30 天的圖表。長按小工具、點「編輯小工具」可以選任務、指標或期間。鎖定畫面上的數字，別人拿起你的 iPhone 也看得到；想解鎖後才顯示，到「設定 › Face ID 與密碼」關掉「鎖定畫面小工具」，或只放在主畫面。詳見<a href="../guide/#widgets">使用說明</a>。</p>
+
+<h3 id="ai-connects-directly">我的 AI App 已經能直接連「健康」App 了，還需要許願精靈嗎？</h3>
+<p>如果你只想在某一個 AI App 裡問問最近的資料，直接連最簡單，這件事用不到許願精靈。許願精靈做的是直接連做不到的事：</p>
+<ul>
+<li><strong>留得住的檔案：</strong>資料存成 JSON、CSV 或 Markdown 檔，放在你自己的雲端，想留多久就留多久，要刪也是你自己刪。</li>
+<li><strong>哪家 AI 都能用：</strong>同一份檔案可以給任何 AI 助理 App，或你自己架的 AI agent（例如 ChatGPT、Claude、Gemini）。換 AI 的時候，過去的紀錄跟著你走。</li>
+<li><strong>你送出去，AI 公司才拿得到：</strong>AI App 直接連「健康」時，資料通常會傳到那家公司的伺服器。用許願精靈，資料不會經過我們；AI 公司只拿得到你分享的檔案，或你自己的工具讀取的檔案。</li>
+<li><strong>不是 AI 的地方也能送：</strong>Home Assistant、MQTT、用 WebDAV 連的 NAS，或你自己的伺服器。</li>
+<li><strong>數字查得到：</strong>App 裡每一種資料都有圖表；原始資料每一筆都帶時間和來源。</li>
+</ul>
+<p>很多人兩個一起用：快速問問題用 AI App，留紀錄用許願精靈。</p>
 
 <h3 id="ai">可以把健康資料給 ChatGPT、Claude 或 Gemini 分析嗎？</h3>
 <p>可以，有兩種方式。<strong>在 App 裡（1.6 起）：</strong>「問 AI」會透過你自己的 OpenRouter 帳號，把資料摘要和你的問題送給你選的模型（這幾家和其他公司的模型都有），用多少就付給 OpenRouter 多少，需要基本版或高級版，見<a href="../guide/#ask-ai">問 AI</a>。<strong>自己分享檔案：</strong>在手動匯出的「檔案裡放什麼？」選「AI 摘要」、選 7、30 或 90 天和 Markdown，再點「建立檔案並分享」，把檔案分享給你的 AI 助理 App（或先存起來，再到那個 App 裡上傳）。任務也可以每天或每週把 AI 摘要送到你的雲端。摘要裡有每天平均、跟前一段比較的變化、最低和最高的那天、每天的數值、睡眠各階段和體能訓練，內容是英文。分享給 AI App 的話，那家公司會收到這些健康資料。Markdown 摘要開頭會附一小段檔案說明，寫明適合拿來看趨勢、不適合拿來診斷，有疑慮請找醫生，可以關掉。摘要不是醫療紀錄，也永遠不含經期追蹤。詳見<a href="../guide/#ai">使用說明</a>。</p>

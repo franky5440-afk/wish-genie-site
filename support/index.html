@@ -56,6 +56,7 @@
 <li><a href="#diagnostics">What's in the diagnostics file, and how do I send it?</a></li>
 <li><a href="#settings-backup">How do I move my tasks and destinations to a new iPhone?</a></li>
 <li><a href="#widgets">Which widgets are there?</a></li>
+<li><a href="#ai-connects-directly">My AI app can connect to the Health app now. Do I still need Wish Genie?</a></li>
 <li><a href="#ai">Can I give my health data to ChatGPT, Claude or Gemini?</a></li>
 <li><a href="#ai-schedule">Can ChatGPT, Claude or Gemini read my exports every day by themselves?</a></li>
 <li><a href="#ai-agent-computer">Can an AI agent on my computer, such as Claude Code, Codex or Antigravity, read my exports every day?</a></li>
@@ -188,6 +189,17 @@
 
 <h3 id="widgets">Which widgets are there?</h3>
 <p>Three, all free. "Today" shows your three home screen tiles (Home Screen in small, medium and large; since 3.0 also on the Lock Screen). "Task Status" (since 3.0) shows whether one task sent on time, with its last success and next run; tap it to open Wish Genie and catch up. "Metric Chart" (since 3.0) shows one metric for the last 7 or 30 days. Touch and hold a widget and tap Edit Widget to pick the task, metric or period. Numbers on the Lock Screen can be seen by anyone who picks up your iPhone. To show them only after you unlock, turn off Lock Screen Widgets in Settings › Face ID &amp; Passcode, or keep the widget on the Home Screen. See the <a href="../guide/#widgets">user guide</a>.</p>
+
+<h3 id="ai-connects-directly">My AI app can connect to the Health app now. Do I still need Wish Genie?</h3>
+<p>If all you want is to ask one AI app about your recent data, connecting it directly is the simplest way, and you don't need Wish Genie for that. Wish Genie is for what a direct connection doesn't do:</p>
+<ul>
+<li><strong>Files you keep:</strong> your data is saved as JSON, CSV or Markdown files in your own cloud. They stay as long as you like, and you delete them yourself.</li>
+<li><strong>Any AI, not just one:</strong> the same file works with any AI assistant app or an AI agent you run yourself (for example ChatGPT, Claude or Gemini). If you switch AI, your history comes with you.</li>
+<li><strong>Your data goes to an AI company only when you send it:</strong> when an AI app connects to Health directly, the data usually goes to that company's servers. With Wish Genie nothing goes to us, and an AI company only gets the files you share or that your own tool reads.</li>
+<li><strong>Places that aren't AI:</strong> Home Assistant, MQTT, a NAS over WebDAV, or your own server.</li>
+<li><strong>Numbers you can check:</strong> charts of every kind of data in the app, and every reading with its time and source in raw exports.</li>
+</ul>
+<p>Many people use both: the AI app for quick questions, Wish Genie for the record.</p>
 
 <h3 id="ai">Can I give my health data to ChatGPT, Claude or Gemini?</h3>
 <p>Yes, in two ways. <strong>In the app (since 1.6):</strong> "Ask AI" sends a summary of your data and your questions to a model you pick (models from these companies and others are available) through your own OpenRouter account; you pay OpenRouter for what you use. It needs Basic or Premium. See <a href="../guide/#ask-ai">Ask AI</a>. <strong>As a file you share yourself:</strong> in manual export, choose "AI summary" under "What goes in the file?", pick 7, 30 or 90 days and Markdown, then tap "Create file and share" and share the file to your AI assistant app (or save it and upload it in that app). A task can also send an AI summary to your cloud every day or every week. The summary has daily averages, the change from the previous period, the lowest and highest day, daily values, sleep stages and workouts, in English. If you share it with an AI app, that company receives this health data. A Markdown summary starts with a short note about the file: it suits trends, it isn't suited for diagnosis, and anything concerning is for a doctor; you can turn it off. The summary is not a medical record, and Cycle Tracking is never included. See the <a href="../guide/#ai">user guide</a>.</p>

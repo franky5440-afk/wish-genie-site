@@ -297,6 +297,7 @@ body > main:not([class]) h1 { font-size: 2rem; margin-bottom: .6em; }
 :lang(zh-Hant) .promise h2 { letter-spacing: 0; line-height: 1.2; font-size: clamp(2.2rem, 7.4vw, 5.6rem); }
 .promise h2 em { font-style: normal; color: var(--link); }
 .facts { list-style: none; margin: clamp(36px, 6vw, 72px) 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); }
+.facts-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
 .facts li { margin: 0; padding-top: 18px; border-top: 2px solid var(--ink); font-size: 1.12rem; line-height: 1.5; }
 .promise .cta-row { justify-content: flex-start; }
 .doors { list-style: none; margin: clamp(48px, 7vw, 88px) 0 0; padding: 0; border-bottom: 1px solid var(--line); }
