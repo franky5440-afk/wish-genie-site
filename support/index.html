@@ -43,6 +43,7 @@
 <ul>
 <li><a href="#some-data-shows">Some data shows "—"</a></li>
 <li><a href="#new-iphone">I moved to a new iPhone or Apple Watch and the heart rate on the home screen shows "—"</a></li>
+<li><a href="#missing-data">A kind of data is missing from my export. How do I check?</a></li>
 <li><a href="#charts">Can I see charts of all my Health data?</a></li>
 <li><a href="#limited-history">Why do I only get the last 30 days, or see "not shared" in my AI summary?</a></li>
 <li><a href="#sensitive">Why weren't Cycle Tracking, State of Mind, Health Notifications and ECG asked for, or picked by "Select all"?</a></li>
@@ -68,6 +69,7 @@
 <li><a href="#ai-disconnect">How do I stop using Ask AI?</a></li>
 <li><a href="#workouts">Can I export my workouts?</a></li>
 <li><a href="#routes">How do I export my workout routes (GPX)?</a></li>
+<li><a href="#workout-steps">Why are a workout's steps a little different from what I see elsewhere?</a></li>
 <li><a href="#rings">Why are Activity Rings, stand hours or mindful minutes different from the Health app?</a></li>
 <li><a href="#duo">Does Wish Genie work on iPhone Duo?</a></li>
 <li><a href="#guide">Where did the task sentence go when I tap "Give Genie a task"?</a></li>
@@ -90,6 +92,7 @@
 <p>Wish Genie can only read the Health data you allow, and iOS doesn't tell apps which types you turned off. To change it, open the iPhone Settings app, tap Privacy &amp; Security › Health › Wish Genie, and turn on the types you want. (If your iPhone was set to Chinese when you first allowed access, it's listed as 許願精靈.) Wish Genie doesn't appear under Apps in the Health app itself: that list only shows apps that write Health data, and Wish Genie only reads.</p>
 <p>If you never allowed Health access (for example, you tapped "Not now" at the start), Wish Genie isn't in that Settings list yet. Tap "Allow Health access" on Wish Genie's home screen, or in Wish Genie's Settings › Health data, and iOS lists each type so you can pick.</p>
 <p>Updated to 1.4 or 1.7 and new kinds of data (such as blood pressure or nutrition) show "—"? Tap "More Health data can be read" on the home screen and allow the new items. If an item still isn't turned on (some iOS versions close the list early), turn it on in Settings › Privacy &amp; Security › Health › Wish Genie.</p>
+<p>Not sure which kinds Wish Genie can read? Since 3.3, Data check (Settings tab › Health data › Data check) shows when each kind last came in and where it came from; see <a href="#missing-data">A kind of data is missing from my export</a>.</p>
 <p>Just moved to a new iPhone or Apple Watch and the heart rate tile shows "—"? See <a href="#new-iphone">the next question</a>. Older days missing or marked "not shared"? See <a href="#limited-history">Why do I only get the last 30 days?</a></p>
 
 <h3 id="new-iphone">I moved to a new iPhone or Apple Watch and the heart rate on the home screen shows "—"</h3>
@@ -102,12 +105,22 @@
 <li><strong>Wait a little.</strong> Syncing can take from a few minutes to about an hour. Then open the Health app to check that today's heart rate is there, and open Wish Genie again.</li>
 </ol>
 
+<h3 id="missing-data">A kind of data is missing from my export. How do I check?</h3>
+<p>Since 3.3, start with Data check: open the Settings tab › Health data › Data check. It's free. It lists every kind of Health data with the time the latest entry came in and the device or app it came from (for example Apple Watch). It shows times and sources only, never your readings. A line at the top says how many of the kinds have data.</p>
+<ul>
+<li><strong>The kind has a recent time:</strong> Wish Genie can read it. Check that the task or export includes that kind and that the dates cover it.</li>
+<li><strong>"No data was read":</strong> either you haven't allowed Wish Genie to read that kind, or the Health app has no records of it. iPhone doesn't tell apps which one it is. Open the iPhone Settings app › Privacy &amp; Security › Health › Wish Genie to check that kind, and look in the Health app to see whether it has any records.</li>
+<li><strong>"Not turned on yet":</strong> Workout Routes, Cycle Tracking, State of Mind, Health Notifications and ECG are asked for only when you choose them in a task or an export. Choose the kind there and iOS asks you.</li>
+<li><strong>"Couldn't read this":</strong> the check itself didn't work. Pull down to try again.</li>
+</ul>
+<p>If you share only the past 30 days (see <a href="#limited-history">the question below</a>), the screen also says which day sharing starts from. Details: <a href="../guide/#data-check">user guide</a>.</p>
+
 <h3 id="charts">Can I see charts of all my Health data?</h3>
 <p>Yes, since 2.7, for free. Open the Metrics tab (since 3.0; before that, "All metrics ›" on the home screen): every kind Wish Genie can chart is listed with its latest value and a small 7-day chart. Tap one for Today, 7, 30 or 90 days, with the average, the total or the lowest and highest, and the change from the previous period. Tap the star to add it to Favorites. Cycle Tracking, Mental Wellbeing, Health Notifications, ECG, Workout Routes, workouts and Activity Rings don't have charts. The change is shown as a plain number; Wish Genie doesn't say whether it's good or bad. Details: <a href="../guide/#charts">user guide</a>.</p>
 
 <h3 id="limited-history">Why do I only get the last 30 days, or see "not shared" in my AI summary?</h3>
 <p>Since iOS 27, after you allow Health access iOS asks "How much data do you want to share with Wish Genie?". If you chose the past 30 days and future data, Apple Health doesn't give Wish Genie anything older than 30 days before the day you allowed it. That start day is fixed; it doesn't move forward each day. Wish Genie can't tell those older days apart from days without data, so where it can, it says so: an AI summary marks them "not shared" and doesn't calculate a change for those kinds, and manual export shows a note under the dates (see the <a href="../guide/#not-shared">user guide</a>). In charts (since 2.7) those days are striped instead of drawn as zero, and the change from the previous period shows "—" when that period wasn't shared.</p>
-<p>To share everything, open the iPhone Settings app › Health › Data Access &amp; Devices › Wish Genie and change each item to Full Access. There's no button to change them all at once, so tap them one by one. You don't need to reinstall the app. (These are the names Wish Genie uses; your iOS version may word them slightly differently.)</p>
+<p>To share everything, open the iPhone Settings app › Privacy &amp; Security › Health › Wish Genie, tap each kind of data and change it to Full Access. There's no button to change them all at once, so tap them one by one. You don't need to reinstall the app. (These are the names Wish Genie uses; your iOS version may word them slightly differently.)</p>
 
 <h3 id="sensitive">Why weren't Cycle Tracking, State of Mind, Health Notifications and ECG asked for, or picked by "Select all"?</h3>
 <p>They're more sensitive, so Wish Genie asks for them only if you use them. iOS asks about them the first time you choose them in a task or an export, not when you first open the app. "Select all" skips them, so tap them yourself if you want them. If you didn't allow them when iOS asked, turn them on in the iPhone Settings app › Privacy &amp; Security › Health › Wish Genie. In a task or export with hourly or daily values or an AI summary, the Cycle Tracking, Health Notifications and ECG groups aren't shown, because they're only in exports with every reading. (Health Notifications since 2.1, ECG since 2.2.)</p>
@@ -249,7 +262,7 @@
 <p>In Wish Genie, open Settings › AI assistant. "Disconnect" removes the key from this iPhone; to delete it from your OpenRouter account too, tap "Open the OpenRouter Keys page" and delete the key named "Wish Genie" (the app can't do this for you). "Withdraw agreement" stops anything from being sent until you agree again, and "Delete all conversations" removes your saved conversations from this iPhone.</p>
 
 <h3 id="workouts">Can I export my workouts?</h3>
-<p>Yes, since 1.4. Choose "Workouts" (the last group) in a task or in manual export. Each workout is one row: its length in minutes, the activity (for example running or traditionalStrengthTraining), and, when they were recorded, distance, active energy, average and maximum heart rate, and whether it was indoors. Hourly and daily values count the number of workouts and their total minutes, and an AI summary lists them per activity. Since 2.0 you can also export workout routes as GPX (see the next question). See the <a href="../guide/#data">user guide</a>. Since 2.9, open the Workouts tab (before 3.0, "Workouts ›" on the home screen) to browse them by month, with a heart rate chart and a route map for each one, and "Export this workout" to share just one (see the <a href="../guide/#workouts">user guide</a>). Exports also include elevation gain, temperature, humidity, average METs, resting energy and swimming details when they were recorded.</p>
+<p>Yes, since 1.4. Choose "Workouts" (the last group) in a task or in manual export. Each workout is one row: its length in minutes, the activity (for example running or traditionalStrengthTraining), and, when they were recorded, distance, active energy, average and maximum heart rate, and whether it was indoors. Hourly and daily values count the number of workouts and their total minutes, and an AI summary lists them per activity. Since 2.0 you can also export workout routes as GPX (see the next question). See the <a href="../guide/#data">user guide</a>. Since 2.9, open the Workouts tab (before 3.0, "Workouts ›" on the home screen) to browse them by month, with a heart rate chart and a route map for each one, and "Export this workout" to share just one (see the <a href="../guide/#workouts">user guide</a>). Exports also include elevation gain, temperature, humidity, average METs, resting energy and swimming details when they were recorded. Since 3.3, a workout also has its steps, on its detail screen and in exports (see <a href="#workout-steps">Why are a workout's steps a little different?</a>).</p>
 
 <h3 id="routes">How do I export my workout routes (GPX)?</h3>
 <p>Since 2.0. In manual export, choose raw data, then Workout Routes in the Workouts group (the last group). The format becomes GPX and you get one .gpx file per workout, which you can import into Strava, Garmin Connect or another fitness app that accepts GPX. For automatic exports, give Genie a task with only Workout Routes; in Shortcuts, use "Export Workout Routes".</p>
@@ -258,6 +271,10 @@
 <li><strong>"There are no workout routes in this date range"?</strong> Only outdoor workouts recorded with GPS have a route. Indoor workouts (for example strength training or an indoor walk) don't, so they don't produce a file.</li>
 <li><strong>Location:</strong> routes contain the places you went. iOS asks for Workout Routes the first time you choose it. Wish Genie reads routes from Health only; it doesn't use Location Services. Routes go only where you export them and are never put in an AI summary or Ask AI.</li>
 </ul>
+
+<h3 id="workout-steps">Why are a workout's steps a little different from what I see elsewhere?</h3>
+<p>Since 3.3, a workout has steps on its detail screen and in exports (JSON "stepCount", CSV "workout_steps"). If the workout carries its own step total, Wish Genie uses it. Most Apple Watch workouts don't, so Wish Genie uses the steps Health recorded between the workout's start and end. Health keeps steps as entries that each cover a stretch of time, and the ones that cross the start or the end of the workout are counted in proportion to the time inside it; steps recorded by both Apple Watch and iPhone are counted once. That makes the number an estimate, and it can be off for short workouts. It's worked out the same way as the Health app's step chart for the same period, so a number worked out another way can be a little different.</p>
+<p>No steps for a workout in an automatic export? An automatic task leaves steps out for a workout that ended less than 30 minutes earlier, because Apple Watch steps can arrive late and a workout that has been sent isn't sent again. The workout itself is still sent. Manual export and the detail screen don't have this limit. The workout list doesn't show steps. Details: <a href="../guide/#workout-steps">user guide</a>.</p>
 
 <h3 id="rings">Why are Activity Rings, stand hours or mindful minutes different from the Health app?</h3>
 <ul>

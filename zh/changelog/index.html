@@ -44,6 +44,7 @@
 <div class="wrap doc-grid">
 <nav class="toc" aria-label="本頁內容"><details open><summary>本頁內容</summary>
 <ul>
+<li><a href="#v3-3">版本 3.3</a></li>
 <li><a href="#v3-2-1">版本 3.2.1</a></li>
 <li><a href="#v3-2">版本 3.2</a></li>
 <li><a href="#v3-1">版本 3.1</a></li>
@@ -72,6 +73,15 @@
 </ul>
 </details></nav>
 <article class="prose">
+<h2 id="v3-3">版本 3.3</h2>
+<p class="meta"><time datetime="TODO-RELEASE">TODO-RELEASE</time></p>
+<ul>
+<li>新功能：資料健檢（設定 › 健康資料 › 資料健檢）。看每一種健康資料最近一筆是什麼時候進來的、來自哪個裝置或 App，檔案裡少了什麼的時候可以先來這裡查。只顯示時間和來源，不顯示你的數值。免費。</li>
+<li>運動多了步數：運動詳情頁和匯出檔都有（JSON 多一個 "stepCount"；CSV 在最後多一欄 "workout_steps"）。運動本身沒有帶步數時，精靈用「健康」在那段時間記下的步數來算，所以是估計值，短時間的運動誤差會比較大。</li>
+<li>自動任務送出時，結束不到 30 分鐘的運動先不寫步數，因為 Apple Watch 的步數有時會晚一點才進來。運動本身照樣送出。</li>
+<li>App 裡教你更改讀取權限的路徑統一成一條：設定 › 隱私權與安全性 › 健康 › 許願精靈。</li>
+<li>給讀檔程式：CSV 最後多一欄 "workout_steps"（46 欄變 47 欄），JSON 的「workout」物件多一個 "stepCount"（沒有步數就不寫這個鍵）。schemaVersion 沒有變，原本的鍵和欄位都沒變。</li>
+</ul>
 <h2 id="v3-2-1">版本 3.2.1</h2>
 <p class="meta"><time datetime="2026-12-10">2026 年 12 月 10 日</time></p>
 <ul>

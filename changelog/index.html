@@ -44,6 +44,7 @@
 <div class="wrap doc-grid">
 <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ul>
+<li><a href="#v3-3">Version 3.3</a></li>
 <li><a href="#v3-2-1">Version 3.2.1</a></li>
 <li><a href="#v3-2">Version 3.2</a></li>
 <li><a href="#v3-1">Version 3.1</a></li>
@@ -72,6 +73,15 @@
 </ul>
 </details></nav>
 <article class="prose">
+<h2 id="v3-3">Version 3.3</h2>
+<p class="meta"><time datetime="TODO-RELEASE">TODO-RELEASE</time></p>
+<ul>
+<li>New: Data check (Settings › Health data › Data check). See when each kind of Health data last came in and which device or app it came from, so you can tell why a file is missing something. It shows times and sources only, never your readings. Free for everyone.</li>
+<li>Workouts now include steps: on a workout's detail screen and in exports (JSON adds "stepCount"; CSV adds one last column, "workout_steps"). If a workout doesn't carry its own step total, Genie uses the steps Health recorded during that time. That makes it an estimate, and it can be off for short workouts.</li>
+<li>Automatic tasks leave steps out for a workout that ended less than 30 minutes ago, because Apple Watch steps can arrive late. The workout itself is still sent.</li>
+<li>One path for changing what Genie can read, everywhere in the app: Settings › Privacy &amp; Security › Health › Wish Genie.</li>
+<li>For programs that read the files: CSV has one more column at the end, "workout_steps" (47 columns, was 46), and the "workout" object in JSON adds "stepCount" (left out when there are no steps). schemaVersion is unchanged; existing keys and columns are unchanged.</li>
+</ul>
 <h2 id="v3-2-1">Version 3.2.1</h2>
 <p class="meta"><time datetime="2026-12-10">December 10, 2026</time></p>
 <ul>
