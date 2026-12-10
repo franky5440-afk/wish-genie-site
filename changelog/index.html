@@ -44,6 +44,7 @@
 <div class="wrap doc-grid">
 <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ul>
+<li><a href="#v3-2-1">Version 3.2.1</a></li>
 <li><a href="#v3-2">Version 3.2</a></li>
 <li><a href="#v3-1">Version 3.1</a></li>
 <li><a href="#v3-0">Version 3.0</a></li>
@@ -71,6 +72,18 @@
 </ul>
 </details></nav>
 <article class="prose">
+<h2 id="v3-2-1">Version 3.2.1</h2>
+<p class="meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+<ul>
+<li>Run history, a task's status history and the Task Status widget no longer show "Postponed — it was already running". It appeared only when two triggers started the same task at the same moment, and the task was still sent.</li>
+<li>Data types you add to an existing task now start from around its last send, instead of everything since the task was created.</li>
+<li>Fixed: an invalid value in your Health data could make a whole export fail and leave the task stuck.</li>
+<li>Fixed: Google Drive could occasionally create a second "Wish Genie" folder.</li>
+<li>Fixed: after you change time zones (for example when traveling), dates and scheduled times now follow the new time zone.</li>
+<li>Fixed: the Metric Chart widget still drew its chart when the Lock Screen hides widget content.</li>
+<li>Purchases: a paid plan is no longer mistaken for "upgrade needed" when iOS cuts background time short; the plans screen shows a retry button if prices can't load; after you buy a plan or start the trial, tasks that were waiting for it run right away.</li>
+</ul>
+
 <h2 id="v3-2">Version 3.2</h2>
 <p class="meta"><time datetime="2026-12-09">December 9, 2026</time></p>
 <ul>
