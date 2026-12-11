@@ -38,7 +38,7 @@
 <picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../../assets/bg/clouds-tall.webp"><img src="../../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
 <div class="wrap">
 <h1>使用說明</h1>
-<p class="meta">許願精靈 Wish Genie：健康匯出 3.3 · iPhone（iOS 18 以上）· 2026 年 12 月 11 日更新</p>
+<p class="meta">許願精靈 Wish Genie：健康匯出 3.4 · iPhone（iOS 18 以上）· TODO-RELEASE 更新</p>
 </div>
 </div>
 <div class="wrap doc-grid">
@@ -143,7 +143,7 @@
 <ul>
 <li><strong>JSON 或 CSV。</strong>每一筆都有獨一無二的 ID，你的伺服器或程式可以放心略過重複的。</li>
 <li><strong>欄位：</strong>每一筆有 type、start、end、value、unit、source、uuid。睡眠每一段一筆，value 是分鐘數，另外附上 stage 階段：deep（深層）、rem（REM）、core（核心）、awake（清醒）、inBed（躺在床上），或 unspecified（睡著了，但沒有記錄是哪個階段）。</li>
-<li><strong>體能訓練：</strong>每一次運動一筆，value 是運動了幾分鐘。另外附上運動種類（例如 running），有記錄的話也包含距離（公尺）、活動熱量（kcal）、平均和最高心率、是不是室內。JSON 放在「workout」物件裡；CSV 檔有 6 個 workout_ 開頭的欄位，不是體能訓練的列就留空。2.9 起，有記錄的話還會有爬升高度、溫度、濕度、平均 METs、靜息能量，游泳另有泳池長度、在泳池還是開放水域、划手次數（JSON：elevationAscentMeters、temperatureCelsius、humidityPercent、averageMETs、basalEnergyKcal、swimLapLengthMeters、swimLocation、swimStrokeCount；CSV：最後面多 8 個 workout_ 欄位，見下面）。<span id="workout-steps">3.3 起</span>還有這次運動的步數（JSON：stepCount；CSV：最後面再多一欄 workout_steps）。運動自己有帶步數就用它；Apple Watch 的運動通常沒有帶，這時精靈用「健康」在運動開始到結束那段時間記下的步數：跨過開始或結束時間的那幾筆，按落在運動裡的時間比例計算；Apple Watch 和 iPhone 重複記到的部分只算一次。所以這是估計值，短時間的運動誤差會比較大；算法跟健康 App 同一時段的步數長條圖一樣。自動任務送出時，結束不到 30 分鐘的運動不寫步數（JSON 沒有 stepCount 這個鍵，CSV 的 workout_steps 留空），因為 Apple Watch 的步數有時會晚一點才進來，而已經送出的運動不會再送一次；運動本身照樣送出。手動匯出和運動詳情頁不受這個限制。</li>
+<li><strong>體能訓練：</strong>每一次運動一筆，value 是運動了幾分鐘。另外附上運動種類（例如 running），有記錄的話也包含距離（公尺）、活動熱量（kcal）、平均和最高心率、是不是室內。JSON 放在「workout」物件裡；CSV 檔有 6 個 workout_ 開頭的欄位，不是體能訓練的列就留空。2.9 起，有記錄的話還會有爬升高度、溫度、濕度、平均 METs、靜息能量，游泳另有泳池長度、在泳池還是開放水域、划手次數（JSON：elevationAscentMeters、temperatureCelsius、humidityPercent、averageMETs、basalEnergyKcal、swimLapLengthMeters、swimLocation、swimStrokeCount；CSV：最後面多 8 個 workout_ 欄位，見下面）。<span id="workout-steps">3.3 起</span>還有這次運動的步數（JSON：stepCount；CSV：最後面再多一欄 workout_steps），3.4 起四捨五入成整數。運動自己有帶步數就用它；Apple Watch 的運動通常沒有帶，這時精靈用「健康」在運動開始到結束那段時間記下的步數：跨過開始或結束時間的那幾筆，按落在運動裡的時間比例計算；Apple Watch 和 iPhone 重複記到的部分只算一次。所以這是估計值，短時間的運動誤差會比較大；算法跟健康 App 同一時段的步數長條圖一樣。自動任務送出時，結束不到 30 分鐘的運動不寫步數（JSON 沒有 stepCount 這個鍵，CSV 的 workout_steps 留空），因為 Apple Watch 的步數有時會晚一點才進來，而已經送出的運動不會再送一次；運動本身照樣送出。手動匯出和運動詳情頁不受這個限制。</li>
 <li><strong>站立時數：</strong>每小時一筆，那個小時有站起來 value 是 1，沒有是 0（category 是 stood 或 idle）。<strong>正念分鐘數：</strong>每一段一筆，value 是分鐘數。</li>
 <li><strong>心理狀態：</strong>每一筆紀錄一筆，value 是 valence（愉快程度），從 −1（非常不愉快）到 +1（非常愉快）。另外附上種類（momentaryEmotion 是當下情緒，dailyMood 是整天心情）、分級（例如 slightlyPleasant），以及當時選的標籤（例如 calm、stressed）和相關面向（例如 work、family）。JSON 放在「stateOfMind」物件裡。</li>
 <li><strong>活動圓圈：</strong>每天一筆，value 是合上幾個圈（0 到 3）。另外附上每個圈的實際值和目標（活動圈是 kcal、運動圈是分鐘、站立圈是小時），以及那天是不是暫停了圓圈。JSON 放在「rings」物件裡。</li>
@@ -162,6 +162,7 @@
 <ul>
 <li><strong>每小時彙總、每天彙總：</strong>每種資料每小時或每天一個值。會累加的資料（例如步數、距離、能量、運動分鐘數、日照時間、營養）是加總；體能訓練是總分鐘數和運動次數（JSON 另外依運動種類分開列）；睡眠是睡著的總分鐘數（asleep 欄，REM、核心、深層和 unspecified 合起來算），再加上各階段的分鐘數（躺在床上、清醒、REM、核心、深層、unspecified），每天彙總的話，一個晚上算在你醒來的那一天（睡眠段落在前一天傍晚 6 點到當天傍晚 6 點之間結束的，就算當天），兩個裝置同時記錄的睡眠只算一次，首頁、小工具和 Home Assistant 也一樣這樣算；其他資料是平均、最低、最高和量了幾次。站立時數和正念分鐘數是加總，心理狀態是 valence 的平均、最低和最高。活動圓圈只有每天彙總才有，附上合上幾圈和每個圈的實際值與目標（CSV 檔最後面多 7 個 rings_ 開頭的欄位，總共 23 欄）。格式是 JSON 或 CSV，不含裝置名稱和每一筆的 ID。</li>
 <li><strong>AI 摘要：</strong>最近 7、30 或 90 個完整的日子（不含今天），並和再前面同樣天數比較。每種資料有每天平均、變化百分比、最低和最高的那天、有資料的天數，另外附每天的數值表（只列有資料的種類）、睡眠各階段的平均，以及各種運動的次數和總時間。格式是 Markdown（AI 助理 App 和人都好讀）或 JSON。檔案內容是英文，不是醫療紀錄。JSON 裡，取平均的資料（例如心率）每天另外附上當天的最低和最高值（min、max，1.5 的 schemaVersion 2 起）和量了幾次（count，2.8 的 schemaVersion 3 起）。站立時數和正念分鐘數是每天加總；心理狀態是每天 valence 的平均（−1 非常不愉快到 +1 非常愉快）和筆數；活動圓圈是每天合上幾圈，以及每個圈合上的天數和平均達成率。</li>
+<li id="ai-data-pack"><strong>給 AI 的資料包（3.4 起，只有手動匯出）：</strong>AI 摘要加上同一段日子的明細表，兩個檔一起交給你的 AI 助理 App。在手動匯出的「檔案裡放什麼？」最上面選「給 AI 的資料包」，再選天數（最近 7、30 或 90 個完整的日子）和「明細表」：「每天一個值」（預設）或「每小時一個值」。第一個檔是 Markdown 的 AI 摘要（開頭一樣有給 AI 的說明），最後多了一段「Data dictionary」（資料字典），說明兩個檔的每一欄、每種資料的鍵名、名稱和單位、每個值怎麼算、時區、沒有那一列代表沒資料（不是 0），以及「健康」只分享近期資料時，每種資料從哪一天開始分享。第二個檔是 CSV 明細表，欄位跟每小時／每天彙總一樣是 23 欄。它只放摘要那段日子、不放比較的前一段期間，所以跟前一段比的問題要看摘要。明細表的數字有進位：單位是 count 的加總（例如步數）取整數；其他值留 1 位小數（速度、步長和步幅、心理狀態的 valence 留 2 位）。資料包用的資料種類跟 AI 摘要一樣，所以經期追蹤、健康通知、心電圖和運動路線不會放進去。檔名是 WishGenie-AI-pack-&lt;日期&gt;-&lt;N&gt;d-1-summary.md 和 WishGenie-AI-pack-&lt;日期&gt;-&lt;N&gt;d-2-daily.csv（每小時是 -2-hourly.csv）；每份摘要裡都寫著自己那份明細表的檔名，所以兩包存在同一個資料夾、第二份摘要被改名（例如「summary 2.md」）時，打開就知道配哪一個。AI App 只能收一個檔的話，先給摘要。任務和捷徑沒有資料包這個選項。需要基本版或高級版。</li>
 </ul>
 <p id="not-shared">如果「健康」對某些種類只分享最近的資料（見<a href="#limited-history">第 1 節</a>），AI 摘要會寫出來。Markdown 開頭多一行「Shared history」，列出這些種類從哪天開始有分享；每天的數值表裡，更早的日子標成「not shared」，意思是沒分享，不是沒資料。這些種類的「Previous N days」（前一期）和「Change」（變化）顯示「—」，因為前一期有一段沒分享；體能訓練表的「Previous sessions」「Previous total time」也是「—」。「Days with data」會扣掉沒分享的天數，例如 20/25 (5 not shared)。開頭的檔案說明也會多一句：標成「not shared」的日子是「健康」沒分享，不是缺資料。JSON 裡這些種類多了 sharedFrom、daysNotShared、previousDaysNotShared，previousAverage 和 changePercent 是 null。完整分享的種類跟以前一樣。</p>
 <p>經期追蹤不會放進每小時／每天彙總或 AI 摘要，也不會送給「問 AI」。它只出現在原始資料（JSON 或 CSV）的匯出裡，而且只送到你指定的目的地。健康通知（2.1 起）和心電圖（2.2 起）也一樣。檔案內容是每小時／每天彙總或 AI 摘要時，資料清單裡不會有這幾組。</p>
@@ -225,8 +226,9 @@ It is not suited for diagnosis or treatment advice; anything concerning is for a
 <p>任務需要高級版（自動匯出）。</p>
 
 <h2 id="manual-export">9. 手動匯出</h2>
-<p>點首頁的分享按鈕（「手動匯出」），選「檔案裡放什麼？」（原始資料、每小時彙總、每天彙總或 AI 摘要）、「要帶哪些資料？」和「哪幾天？」（AI 摘要改成選最近 7、30 或 90 個完整的日子）、選檔案格式，再點「建立檔案並分享」，就能存到「檔案」App、用 AirDrop 傳，或分享到任何地方。手動匯出需要基本版或高級版。</p>
+<p>點首頁的分享按鈕（「手動匯出」），選「檔案裡放什麼？」（給 AI 的資料包、原始資料、每小時彙總、每天彙總或 AI 摘要）、「要帶哪些資料？」和「哪幾天？」（AI 摘要改成選最近 7、30 或 90 個完整的日子）、選檔案格式，再點「建立檔案並分享」，就能存到「檔案」App、用 AirDrop 傳，或分享到任何地方。手動匯出需要基本版或高級版。</p>
 <ul>
+<li><strong>給 AI 的資料包（3.4 起）：</strong>兩個檔會一起分享出去，請一起交給 AI 助理 App。詳見<a href="#ai-data-pack">第 6 節</a>。</li>
 <li><strong>運動路線：</strong>選「原始資料」，再到「體能訓練」組勾「運動路線」。格式會變成 GPX，所有 GPX 檔（一個運動一個）一次分享。</li>
 <li><strong>心電圖：</strong>選「原始資料」，再勾「心電圖」。格式是 JSON 的話，想要電壓波形就打開「含電壓波形」（見<a href="#ecg">第 5 節</a>）。</li>
 <li><strong>只分享了最近的資料：</strong>如果「哪幾天？」的開始日早於「健康」開始分享某個種類的那天，日期下面會提示是哪些種類、怎麼改成分享全部（見<a href="#limited-history">第 1 節</a>）。照樣可以匯出，只是更早的日子不會在檔案裡。</li>

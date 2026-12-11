@@ -44,6 +44,7 @@
 <div class="wrap doc-grid">
 <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ul>
+<li><a href="#v3-4">Version 3.4</a></li>
 <li><a href="#v3-3">Version 3.3</a></li>
 <li><a href="#v3-2-1">Version 3.2.1</a></li>
 <li><a href="#v3-2">Version 3.2</a></li>
@@ -73,6 +74,13 @@
 </ul>
 </details></nav>
 <article class="prose">
+<h2 id="v3-4">Version 3.4</h2>
+<p class="meta"><time datetime="TODO-RELEASE">TODO-RELEASE</time></p>
+<ul>
+<li>New: AI data pack, in Export once. Choose "AI data pack" at the top of "What goes in the file?" and Genie makes two files to give your AI assistant app together: the AI summary, now ending with a data dictionary that explains every column and unit, and a table with one value per day or per hour for the same days. Questions like "which hour did I walk the most?" can now be answered from the table. Part of Basic.</li>
+<li>Workout steps in exports are now whole numbers (JSON "stepCount", CSV "workout_steps"). The names stay the same.</li>
+<li>For programs that read the files: "stepCount" in the JSON "workout" object and the CSV column "workout_steps" are now rounded to whole numbers (for example 955 instead of 954.84). Key and column names, units and order are unchanged, and schemaVersion is unchanged.</li>
+</ul>
 <h2 id="v3-3">Version 3.3</h2>
 <p class="meta"><time datetime="2026-12-11">December 11, 2026</time></p>
 <ul>
