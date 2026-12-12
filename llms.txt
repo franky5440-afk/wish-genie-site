@@ -7,7 +7,7 @@
 - Support: franky5440@hotmail.com (for example, to send the diagnostics file from Settings › About, available since 3.0).
 - Privacy in short: no sign-up and no developer servers; sign-ins, keys and passwords are kept in the iPhone Keychain; Ask AI conversation history is stored only on the iPhone; the app never writes to Health. Details: [Privacy Policy](https://wishgenieapp.com/privacy/).
 - Compared with AI apps that connect to Apple Health directly: Wish Genie keeps the data as files in the user's own cloud (a long-term record the user controls and deletes), works with any AI app or the user's own agent so switching AI keeps the history, sends nothing to developer servers, and also feeds non-AI destinations (Home Assistant, MQTT, WebDAV, REST). For quick questions in one AI app a direct connection is simpler; the two can be used together. FAQ: https://wishgenieapp.com/support/#ai-connects-directly
-- Last updated: TODO-RELEASE (version 3.4). Requires iOS 18 or later. Prices are shown in the App Store in local currency.
+- Last updated: 2026-12-12 (version 3.4). Requires iOS 18 or later. Prices are shown in the App Store in local currency.
 - Data types (1.7, grouped as in the app):
   - Activity: steps, walking + running distance, flights climbed, active energy, resting energy, exercise minutes, stand minutes, move minutes, physical effort, swimming distance, swimming strokes, wheelchair distance, wheelchair pushes, time in daylight, stand hours, Activity rings.
   - Running: speed, power, stride length, vertical oscillation, ground contact time.
