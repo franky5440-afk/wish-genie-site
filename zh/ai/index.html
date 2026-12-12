@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把 Apple 健康資料交給 AI 分析 · 許願精靈</title>
+<meta name="description" content="怎麼把 iPhone「健康」App 的資料匯出給 AI 助理分析：給 AI 讀的摘要和每天的明細表，可以手動一次，也可以每天自動送；跟「健康」App 內建的匯出差在哪；附範例檔。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="許願精靈 Wish Genie">
+<meta property="og:title" content="把 Apple 健康資料交給 AI 分析 · 許願精靈">
+<meta property="og:description" content="怎麼把 iPhone「健康」App 的資料匯出給 AI 助理分析：給 AI 讀的摘要和每天的明細表，可以手動一次，也可以每天自動送；跟「健康」App 內建的匯出差在哪；附範例檔。">
+<meta property="og:url" content="https://wishgenieapp.com/zh/ai/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://wishgenieapp.com/assets/og/wish-genie-zh-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="許願精靈：你的健康資料，只送到你指定的地方">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17100C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://wishgenieapp.com/ai/">
+<link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/ai/">
+<link rel="stylesheet" href="../../style.css?v=20261212">
+<script src="../../site.js"></script>
+</head>
+<body>
+<header class="nav">
+<a class="skip" href="#content">跳到內容</a>
+<div class="nav-pill">
+<a class="nav-brand" href="../"><img src="../../assets/icon.svg" width="32" height="32" alt=""><span>許願精靈</span></a>
+<nav class="nav-links" aria-label="主選單"><a href="../guide/">使用說明</a><a href="../support/">支援</a><a href="../changelog/">更新紀錄</a><a href="../family/">家族連動</a></nav>
+<a class="nav-cta" href="https://apps.apple.com/tw/app/id6830697434">下載 App</a>
+</div>
+</header>
+<a class="lang-corner" href="../../ai/" lang="en" hreflang="en"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 10h15M10 2.5c2.2 2.3 2.2 12.7 0 15M10 2.5c-2.2 2.3-2.2 12.7 0 15" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>English</a>
+<main id="content" class="doc">
+<div class="doc-hero">
+<picture class="doc-hero-bg"><source media="(max-aspect-ratio: 4/5)" srcset="../../assets/bg/clouds-tall.webp"><img src="../../assets/bg/clouds-wide.webp" width="2048" height="1152" alt="" fetchpriority="high"></picture>
+<div class="wrap">
+<h1>把 Apple 健康資料交給 AI 分析</h1>
+<p class="meta">許願精靈 Wish Genie：健康匯出 3.4 · 2026 年 12 月 12 日更新</p>
+</div>
+</div>
+<div class="wrap doc-grid">
+<nav class="toc" aria-label="本頁內容"><details open><summary>本頁內容</summary>
+<ul>
+<li><a href="#ways">1. 把資料拿出來的三種方式</a></li>
+<li><a href="#once">2. 手動一次：給 AI 的資料包</a></li>
+<li><a href="#every-day">3. 每天自動送</a></li>
+<li><a href="#samples">4. 範例檔</a></li>
+<li><a href="#privacy">5. 資料會去哪裡</a></li>
+<li><a href="#faq">6. 常見問題</a></li>
+<li><a href="#get-the-app">7. 下載 App</a></li>
+</ul>
+</details></nav>
+<article class="prose">
+<p>AI 助理要讀得到你的健康資料，才幫得上忙。在 iPhone 上，這些資料存在「健康」App 裡。許願精靈把它讀出來，做成 AI 好讀的檔案：最近 7、30 或 90 天的摘要（跟前一段期間比較），加上每天或每小時的明細表，還有一份說明每一欄的資料字典。你把檔案交給自己平常用的 AI 助理 App，可以手動一次，也可以每天自動送。許願精靈不用帳號、也沒有自己的伺服器：檔案從你的 iPhone 直接送到你手上，或你指定的地方。</p>
+
+<h2 id="ways">1. 把資料拿出來的三種方式</h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>「健康」App 的「輸出所有健康資料」</th><th>AI App 自己連「健康」</th><th>許願精靈</th></tr></thead>
+<tbody>
+<tr><th scope="row">拿到什麼</th><td>一個壓縮檔，所有資料都是 XML，通常非常大</td><td>沒有檔案，AI App 在自己裡面讀「健康」</td><td>你選的檔案：AI 摘要（Markdown）、每天或每小時的值、每一筆讀數（JSON、CSV）、運動路線（GPX）</td></tr>
+<tr><th scope="row">挑種類和天數</th><td>不行，一律全部</td><td>看各家 App</td><td>可以，80 多種資料；摘要可選 7、30 或 90 天</td></tr>
+<tr><th scope="row">AI 好不好讀</th><td>通常大到傳不上去</td><td>好讀，但只在那個 App 裡</td><td>好讀：簡短的摘要、明細表和資料字典</td></tr>
+<tr><th scope="row">定時自動</th><td>不行，每次都要手動</td><td>看各家 App</td><td>可以：每小時、每天或每週，送到你的雲端、Email 或伺服器</td></tr>
+<tr><th scope="row">換別家 AI</th><td>可以，它是檔案</td><td>通常只能用那一家</td><td>可以：同一份檔案哪家 AI App 都能讀，換 AI 不用從頭來</td></tr>
+<tr><th scope="row">留成自己的檔案</th><td>是</td><td>通常不是</td><td>是，放在你的雲端，要留要刪自己決定</td></tr>
+</tbody>
+</table></div>
+<p>如果你只想問一個 AI App 上禮拜的狀況，讓它直接連「健康」通常最簡單，兩者也可以一起用。見<a href="../support/#ai-connects-directly">還需要許願精靈嗎？</a></p>
+
+<h2 id="once">2. 手動一次：給 AI 的資料包</h2>
+<ol>
+<li>安裝許願精靈，允許讀取健康資料。可以讀哪些種類由你決定；它只讀不寫。</li>
+<li>打開手動匯出，在「檔案裡放什麼？」最上面選「給 AI 的資料包」。</li>
+<li>選天數（最近 7、30 或 90 個完整的日子，不含今天）和「明細表」：「每天一個值」或「每小時一個值」。資料種類維持預設，或自己挑。</li>
+<li>按匯出，把兩個檔一起分享到你的 AI 助理 App（附加在訊息裡，或先存到「檔案」）。只能附一個檔時，先給摘要。</li>
+<li>開始問，例如「我的睡眠跟前一個月比有什麼變化？」或「哪一天、幾點走最多路？」（這題要每小時的明細表才答得出來）。</li>
+</ol>
+<p>摘要開頭有一小段說明，告訴 AI 這是什麼檔、不適合拿來診斷。最後的資料字典說明每一欄、單位、每個值怎麼算，也寫明沒有那一列代表沒資料、不是 0。手動匯出需要基本版，或先用 7 天免費試用。細節：<a href="../guide/#ai-data-pack">使用說明 › 給 AI 的資料包</a>。</p>
+
+<h2 id="every-day">3. 每天自動送</h2>
+<p>想每天都有一份最新的摘要等著，就交給精靈一件事：</p>
+<ol>
+<li>新增目的地：iCloud 雲碟、Dropbox、Google 雲端硬碟或 OneDrive，或是一個 Email 地址（從你自己的 Outlook 或 Gmail 寄出；有些 AI 助理有自己的收信地址）。</li>
+<li>按「交給精靈一件事」，選「給 AI 看的摘要」：最近 7、30 或 90 天，每天在你選的時間送。</li>
+<li>目的地是雲端的話，打開「另存一份最新版」。檔名就會固定，能定時讀你雲端的 AI 工具每次都找得到最新的那份。</li>
+</ol>
+<p>任務需要高級版。背景匯出確切什麼時候跑是 iOS 決定的，iPhone 鎖著時也讀不到健康資料，所以讀檔時間請比送出時間晚一點。步驟：<a href="../guide/#ai-schedule">使用說明 › 讓 AI 定時讀你的匯出檔</a>。用電腦的話：<a href="../support/#ai-agent-computer">電腦上的 AI agent</a>。</p>
+
+<h2 id="samples">4. 範例檔</h2>
+<p>下面的檔案是用許願精靈自己的匯出程式、餵假的數字做出來的，所以格式跟真的一模一樣。可以直接打開看，也可以丟給你的 AI 助理 App，看看它怎麼回答。範例檔的內容是英文，跟 App 實際匯出的一樣。</p>
+<ul>
+<li><a href="../../samples/WishGenie-AI-pack-20261212-7d-1-summary.md">給 AI 的資料包，第 1 個檔：摘要＋資料字典（Markdown）</a></li>
+<li><a href="../../samples/WishGenie-AI-pack-20261212-7d-2-daily.csv">給 AI 的資料包，第 2 個檔：每天的值（CSV）</a></li>
+<li><a href="../../samples/WishGenie-sample-every-reading.json">每一筆讀數（JSON）</a></li>
+<li><a href="../../samples/WishGenie-sample-every-reading.csv">每一筆讀數（CSV）</a></li>
+</ul>
+<p>每個欄位的說明在<a href="../guide/#data">使用說明 › 會匯出什麼</a>。</p>
+
+<h2 id="privacy">5. 資料會去哪裡</h2>
+<ul>
+<li>不用註冊，也沒有許願精靈的伺服器：檔案從你的 iPhone 送到你手上、你的雲端、你的 Email 或你的伺服器。</li>
+<li>許願精靈不會自己把資料送給 AI 服務。你把檔案交給 AI App，或你的 AI 工具從雲端讀檔時，收到資料的是那家 AI 的公司，適用它自己的條款。許願精靈自己會送資料給 AI 的只有 App 內選用的「問 AI」：用你自己的 OpenRouter 帳號，而且先經過同意畫面。</li>
+<li>經期追蹤、健康通知和心電圖一律不會放進 AI 摘要或給 AI 的資料包。</li>
+</ul>
+<p>更多：<a href="../privacy/">隱私權政策</a>。</p>
+
+<h2 id="faq">6. 常見問題</h2>
+<h3>ChatGPT、Claude、Gemini 能用嗎？</h3>
+<p>可以。檔案是一般的 Markdown 和 CSV，只要能附加檔案的 AI 助理 App 都讀得了，包括 ChatGPT、Claude 和 Gemini。有些免費方案一天能附的檔案數有限，所以資料包只做成兩個檔。</p>
+
+<h3>要錢嗎？</h3>
+<p>下載免費，小工具、統計圖表、運動紀錄一直都免費。匯出檔案需要基本版（一次買斷），或先用 7 天免費試用：按了才開始，也不會自動轉成付費訂閱。自動匯出需要高級版。價格以 App Store 顯示的當地幣別為準。見<a href="../guide/#plans">方案</a>。</p>
+
+<h3>可以讀幾種健康資料？</h3>
+<p>80 多種，另外還有體能訓練、運動路線和心電圖。其中 63 種在 App 裡有統計圖表。完整清單在<a href="../guide/#data">使用說明</a>。</p>
+
+<h3>直接上傳「健康」App 匯出的檔案不行嗎？</h3>
+<p>可以，但那個壓縮檔是你從開始記錄到現在的所有資料，格式是 XML，常常大到 AI App 一次讀不完。許願精靈只送你選的種類和天數，而且已經算好每天或每小時的值。</p>
+
+<h3>需要什麼？</h3>
+<p>iOS 18 以上的 iPhone。Apple Watch 和其他裝置的資料，透過「健康」App 給許願精靈讀。</p>
+
+<h2 id="get-the-app">7. 下載 App</h2>
+<ul>
+<li><strong>許願精靈 Wish Genie：健康匯出：</strong><a href="https://apps.apple.com/tw/app/id6830697434">App Store</a> · <a href="../guide/">使用說明</a> · <a href="../support/">支援</a></li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="foot">
+<img class="foot-bg" src="../../assets/bg/dunes-wide.webp" width="2048" height="1152" alt="" loading="lazy" decoding="async">
+<div class="foot-bar">
+<span>© 2026 Tzu-Yang Lin</span>
+<nav aria-label="頁尾"><a href="../guide/">使用說明</a><a href="../support/">支援</a><a href="../changelog/">更新紀錄</a><a href="../privacy/">隱私權政策</a><a href="../../ai/" lang="en" hreflang="en">English</a></nav>
+<a class="btn btn-clay" href="https://apps.apple.com/tw/app/id6830697434"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>到 App Store 下載</a>
+</div>
+</footer>
+</body>
+</html>

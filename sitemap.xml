@@ -88,4 +88,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/family/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/family/"/>
   </url>
+  <url><loc>https://wishgenieapp.com/ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/ai/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/ai/"/>
+  </url>
+  <url><loc>https://wishgenieapp.com/zh/ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wishgenieapp.com/ai/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://wishgenieapp.com/zh/ai/"/>
+  </url>
 </urlset>

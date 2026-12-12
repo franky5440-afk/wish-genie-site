@@ -1,0 +1,12 @@
+type,start,end,value,unit,source,uuid,stage,workout_activity,workout_distance_m,workout_energy_kcal,workout_avg_hr,workout_max_hr,workout_indoor,category,cycle_start,mood_kind,mood_valence,mood_classification,mood_labels,mood_associations,rings_move_kcal,rings_move_goal_kcal,rings_exercise_min,rings_exercise_goal_min,rings_stand_h,rings_stand_goal_h,rings_paused,heart_rate_threshold,audio_level,audio_duration,vo2max,vo2max_threshold,ecg_classification,ecg_avg_hr,ecg_symptoms,ecg_sampling_hz,ecg_points,workout_elev_up_m,workout_temp_c,workout_humidity_pct,workout_avg_mets,workout_basal_kcal,workout_lap_length_m,workout_swim_location,workout_strokes,workout_steps
+heartRate,2026-12-10T23:00:00Z,2026-12-10T23:00:00Z,68.0,count/min,Apple Watch,00000000-0000-4000-8000-000000000001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+heartRate,2026-12-10T23:10:00Z,2026-12-10T23:10:00Z,72.0,count/min,Apple Watch,00000000-0000-4000-8000-000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+heartRate,2026-12-10T23:20:00Z,2026-12-10T23:20:00Z,95.0,count/min,Apple Watch,00000000-0000-4000-8000-000000000003,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+heartRate,2026-12-10T23:30:00Z,2026-12-10T23:30:00Z,88.0,count/min,Apple Watch,00000000-0000-4000-8000-000000000004,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+heartRate,2026-12-10T23:40:00Z,2026-12-10T23:40:00Z,74.0,count/min,Apple Watch,00000000-0000-4000-8000-000000000005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+sleepAnalysis,2026-12-10T21:00:00Z,2026-12-10T21:30:00Z,30.0,min,Apple Watch,00000000-0000-4000-8000-000000000009,core,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+sleepAnalysis,2026-12-10T21:30:00Z,2026-12-10T22:00:00Z,30.0,min,Apple Watch,00000000-0000-4000-8000-000000000010,deep,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+sleepAnalysis,2026-12-10T22:00:00Z,2026-12-10T22:30:00Z,30.0,min,Apple Watch,00000000-0000-4000-8000-000000000011,rem,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+stepCount,2026-12-10T23:00:00Z,2026-12-10T23:10:00Z,312.0,count,iPhone,00000000-0000-4000-8000-000000000006,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+stepCount,2026-12-10T23:15:00Z,2026-12-10T23:25:00Z,845.0,count,iPhone,00000000-0000-4000-8000-000000000007,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+stepCount,2026-12-10T23:30:00Z,2026-12-10T23:40:00Z,1203.0,count,iPhone,00000000-0000-4000-8000-000000000008,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
